@@ -2,12 +2,19 @@ import { json } from '@sveltejs/kit';
 import {
   clearSessionCookie,
   getDb,
+  isHttpsRequest,
+  NO_STORE_HEADERS,
   SESSION_COOKIE,
   sha256Hex,
 } from '#lib/server/auth.ts';
 import type { RequestHandler } from './$types';
 
-export const POST: RequestHandler = async ({ platform, cookies, url }) => {
+export const POST: RequestHandler = async ({
+  request,
+  platform,
+  cookies,
+  url,
+}) => {
   const db = getDb(platform);
   const token = cookies.get(SESSION_COOKIE);
   if (db && token) {
@@ -18,6 +25,6 @@ export const POST: RequestHandler = async ({ platform, cookies, url }) => {
       .run();
   }
 
-  clearSessionCookie(cookies, url.protocol === 'https:');
-  return json({ ok: true });
+  clearSessionCookie(cookies, isHttpsRequest(url, request));
+  return json({ ok: true }, { headers: NO_STORE_HEADERS });
 };

@@ -67,10 +67,18 @@ It's a great way to learn.
 * [**Rust**: _Multi-Threaded CPU Ray Tracer with BVH & HDRI in Rust_](https://github.com/LevKruglyak/RayTracingRust)
 
 #### Build your own `AI Model`
+* [**C**: _llama2.c: Inference Llama 2 in One File of Pure C_](https://github.com/karpathy/llama2.c)
 * [**C**: _llm.c: Training Large Language Models in Pure C/CUDA_](https://github.com/karpathy/llm.c)
+* [**C / C++**: _GGML: Tensor Library for Machine Learning in Pure C/C++_](https://github.com/ggml-org/ggml)
+* [**C / C++**: _llama.cpp: LLM Inference in C/C++ from Scratch_](https://github.com/ggml-org/llama.cpp)
+* [**C / C++**: _whisper.cpp: Speech Recognition Inference in C/C++_](https://github.com/ggml-org/whisper.cpp)
 * [**Python**: _A Large Language Model (LLM)_](https://github.com/rasbt/LLMs-from-scratch)
 * [**Python**: _Diffusion Models for Image Generation_](https://huggingface.co/learn/diffusion-course/en/unit1/3)
 * [**Python**: _RAG for Document Search_](https://github.com/langchain-ai/rag-from-scratch)
+* [**Rust**: _llama2.rs: Pure Rust Llama 2 Baby LLM Inference_](https://github.com/gaxler/llama2.rs)
+* [**Rust**: _Fast Pure-Rust Llama 2 Inference with SIMD & GPT-Q_](https://github.com/srush/llama2.rs)
+* [**Rust**: _Candle: Minimalist ML & Transformer Inference Framework in Rust_](https://github.com/huggingface/candle)
+* [**Rust**: _Burn: Deep Learning & Kernel Fusion Framework in Rust_](https://github.com/tracel-ai/burn)
 * [**Rust**: _LLM Systems from Scratch in Rust_](https://github.com/jayemscript/llm-systems-from-scratch)
 
 #### Build your own `Augmented Reality`
@@ -309,9 +317,13 @@ It's a great way to learn.
 
 #### Build your own `Neural Network`
 
+* [**C**: _micrograd.c: Scalar Autograd & Neural Net Engine in Pure C_](https://github.com/Jaykef/micrograd.c)
+* [**C / C++**: _Micrograd in C/C++: Autograd & Backpropagation Graph_](https://github.com/shivendrra/micrograd.c)
+* [**C**: _Darknet: Convolutional Neural Networks & YOLO in C_](https://github.com/pjreddie/darknet)
 * [**C++**: _Neural Network from Scratch in C++_](https://github.com/SorawitChok/Neural-Network-from-scratch-in-Cpp)
 * [**C++**: _Neural-CPP: Tensors & Computational Graphs from Scratch_](https://github.com/vossenwout/neural-cpp)
 * [**C++**: _Custom Matrix Feedforward Neural Network in C++_](https://github.com/manthasaigopal/cpp-neural-network)
+* [**Rust**: _micrograd.rs: Scalar Autograd Engine & MLP in Rust_](https://github.com/unrenormalizable/micrograd.rs)
 * [**C#**: _Neural Network OCR_](https://www.codeproject.com/Articles/11285/Neural-Network-OCR)
 * [**F#**: _Building Neural Networks in F#: Part 1_](https://medium.com/data-science/building-neural-networks-in-f-part-1-a2832ae972e6)
 * [**F#**: _Building Neural Networks in F#: Part 2_](https://medium.com/data-science/building-neural-networks-in-f-part-2-training-evaluation-5e3a68889da6)
@@ -357,6 +369,7 @@ It's a great way to learn.
 * [**Rust**: _Redox OS: Microkernel Operating System in Rust_](https://github.com/redox-os/redox)
 * [**Rust**: _Add RISC-V Rust Operating System Tutorial_](https://osblog.stephenmarz.com/)
 * [**Rust**: _RISC-V from Scratch_](https://twilco.github.io/)
+* [**Rust**: _Osmium: Preemptive Multitasking RISC-V OS in Rust_](https://github.com/moratorium08/osmium)
 * [**(any)**: _Linux from scratch_](https://linuxfromscratch.org/lfs)
 * [**Rust**: Write an OS for the Raspberry Pi in Rust](https://tc.gts3.org/cs3210/2020/spring/lab.html)
 
@@ -518,14 +531,28 @@ It's a great way to learn.
 
 #### Build your own `Embedded System`
 
+* [**Assembly**: _ARM Assembly Programming Beginner Exercises_](https://github.com/rameshovyas/arm-assembly-programming)
+* [**Assembly**: _ARM Cortex-M Bare-Metal Assembler Examples (Vector Table & LED)_](https://github.com/hubmartin/ARM-cortex-M-bare-metal-assembler-examples)
+* [**Assembly**: _ESP32-C3 Native RISC-V Assembly Button & LED Driver_](https://github.com/mytechnotalent/ESP32-C3_Button_Driver)
+* [**Assembly**: _RP2350 RISC-V Bare-Metal Assembly Tutorial_](https://github.com/mytechnotalent/RP2350-RISCV-ASM-Tutorial)
 * [**C / Assembly**: _Bare-Metal STM32 Nucleo Programming_](https://github.com/Choaib-ELMADI/bare-metal-programming)
+* [**C / Assembly**: _STM32F4 ARM Bare-Metal Programming from Scratch (No CMSIS)_](https://github.com/slavenf/Programming-ARM-from-Scratch)
+* [**C / Assembly**: _STM32RTOS: Real-Time OS Kernel from Scratch on Cortex-M4_](https://github.com/mykhani/STM32RTOS)
+* [**C**: _STM32 Bare-Metal Tutorial: Startup, Linker Script, SysTick & UART_](https://github.com/leedsrocketry/bare-metal-tutorial)
+* [**C**: _ARM STM32 Direct Register Bare-Metal Examples_](https://github.com/ErniW/ARM-STM32-bare-metal-examples)
 * [**C**: _STM32 Bare-Metal Programming with CMSIS_](https://github.com/mensi/stm32_bare_metal)
+* [**C**: _STM32-From-Scratch: Custom HAL, Drivers & RTOS Kernel_](https://github.com/EdwardLu2018/STM32-From-Scratch)
+* [**C**: _Bare-Metal RTOS Scheduler & Context Switching on Cortex-M4_](https://github.com/kyungjae-lee/bare-metal-rtos)
+* [**C**: _Build Your Own Real-Time OS on ARM Processors_](https://github.com/georgecatalin/Build_your_own_RealTime_OS)
+* [**C**: _Embedded Network Programming Guide (Bare-Metal TCP/IP)_](https://github.com/cpq/embedded-network-programming-guide)
 * [**C**: _ESP32 RISC-V Bare-Metal SDK_](https://github.com/pdlsurya/esp32-riscv-bare-metal-sdk)
+* [**C**: _RISC-V Bare-Metal Starter Kit_](https://github.com/codeljo/riscv-bare-metal)
 * [**C / C++**: _Raspberry Pi Pico (RP2040) Bare-Metal Examples_](https://github.com/raspberrypi/pico-examples)
 * [**Rust**: _The Embedded Rust Book (ARM Cortex-M)_](https://docs.rust-embedded.org/book/)
 * [**Rust**: _Embedded Discovery Book (micro:bit v2)_](https://docs.rust-embedded.org/discovery-mb2/)
 * [**Rust**: _The Embedonomicon: Build a no_std Runtime From Scratch_](https://docs.rust-embedded.org/embedonomicon/)
 * [**Rust**: _The Embassy Book: Async Embedded Rust & DMA_](https://embassy.dev/book/)
+* [**Rust**: _RTIC: Real-Time Interrupt-Driven Concurrency in Rust_](https://github.com/rtic-rs/rtic)
 * [**Rust**: _Embedded Rust with Raspberry Pi Pico (RP2040)_](https://rp2040.implrust.com/)
 * [**Rust**: _ESP-RS: Bare-Metal Rust on ESP32_](https://github.com/esp-rs)
 * [**Rust**: _RP-RS: Bare-Metal Rust HALs for RP2040_](https://github.com/rp-rs)

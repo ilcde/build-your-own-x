@@ -7,8 +7,15 @@ export function getDb(platform?: App.Platform): D1Database | undefined {
 }
 
 export const SESSION_COOKIE = 'byox_session';
-const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
+const SESSION_TTL_MS = SESSION_TTL_SECONDS * 1000;
 const PBKDF2_ITERATIONS = 100_000;
+
+export const NO_STORE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+  Pragma: 'no-cache',
+  Vary: 'Cookie',
+} as const;
 
 export type OwnerSession = {
   id: number;
@@ -139,6 +146,13 @@ export async function listCompletedKeys(db: D1Database): Promise<string[]> {
   return (result.results ?? []).map((r) => r.project_key);
 }
 
+export function isHttpsRequest(url: URL, request: Request): boolean {
+  return (
+    url.protocol === 'https:' ||
+    request.headers.get('x-forwarded-proto') === 'https'
+  );
+}
+
 export function setSessionCookie(
   cookies: Cookies,
   token: string,
@@ -150,6 +164,7 @@ export function setSessionCookie(
     httpOnly: true,
     sameSite: 'lax',
     secure: isHttps,
+    maxAge: SESSION_TTL_SECONDS,
     expires: new Date(expiresAt),
   });
 }

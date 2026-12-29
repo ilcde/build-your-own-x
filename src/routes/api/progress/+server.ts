@@ -1,5 +1,9 @@
 import { json } from '@sveltejs/kit';
-import { getAuthenticatedOwner, getDb } from '#lib/server/auth.ts';
+import {
+  getAuthenticatedOwner,
+  getDb,
+  NO_STORE_HEADERS,
+} from '#lib/server/auth.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, platform, cookies }) => {
@@ -35,5 +39,8 @@ export const POST: RequestHandler = async ({ request, platform, cookies }) => {
       .run();
   }
 
-  return json({ ok: true, projectKey, completed });
+  return json(
+    { ok: true, projectKey, completed },
+    { headers: NO_STORE_HEADERS },
+  );
 };

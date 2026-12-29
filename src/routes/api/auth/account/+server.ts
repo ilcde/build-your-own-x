@@ -3,6 +3,7 @@ import {
   getAuthenticatedOwner,
   getDb,
   hashPassword,
+  NO_STORE_HEADERS,
   verifyPassword,
 } from '#lib/server/auth.ts';
 import type { RequestHandler } from './$types';
@@ -90,5 +91,5 @@ export const PATCH: RequestHandler = async ({ request, platform, cookies }) => {
     .bind(updatedEmail, updatedHash, updatedSalt, owner.id)
     .run();
 
-  return json({ ok: true, email: updatedEmail });
+  return json({ ok: true, email: updatedEmail }, { headers: NO_STORE_HEADERS });
 };

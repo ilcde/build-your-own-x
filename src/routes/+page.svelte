@@ -150,7 +150,10 @@
     } catch {}
 
     // Check if owner is authenticated (server-side D1 progress)
-    fetch('/api/auth/me')
+    fetch(`/api/auth/me?_=${Date.now()}`, {
+      cache: 'no-store',
+      credentials: 'same-origin',
+    })
       .then((res) => (res.ok ? res.json() : null))
       .then(
         (
@@ -195,6 +198,7 @@
       try {
         const res = await fetch('/api/progress', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ projectKey, completed: nextCompleted }),
         });
@@ -227,7 +231,12 @@
   }
 
   async function handleLogout() {
-    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    await fetch('/api/auth/logout', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+    }).catch(() => {});
     ownerEmail = null;
     ownerCompleted.clear();
   }

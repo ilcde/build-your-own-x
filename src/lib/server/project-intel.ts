@@ -462,7 +462,7 @@ const PATTERN_RULES: PatternRule[] = [
   // Embedded / Hardware specific
   {
     match:
-      /stm32|esp32|rp2040|pico|avr|micro:bit|discovery|embassy|embedonomicon/i,
+      /stm32|esp32|rp2040|rp2350|pico|avr|micro:bit|discovery|embassy|embedonomicon|rtic|arm cortex-m|arm assembly|arm stm32|riscv-bare-metal|programming-arm-from-scratch|bare-metal-tutorial|real-time os|stm32rtos|bare-metal-rtos|embedded network/i,
     intel: {
       domain: 'Embedded',
       math: ['Bitwise Register Masks & Clock/Baud Arithmetic'],
@@ -472,6 +472,56 @@ const PATTERN_RULES: PatternRule[] = [
         'no_std / Bare-Metal Cross-Compilation',
       ],
       tip: 'Read the pinout and peripheral register map first; verify clocks before UART/SPI.',
+    },
+  },
+  {
+    match:
+      /arm-assembly-programming|esp32-c3_button_driver|arm-stm32-bare-metal-examples|rp2350-riscv-asm-tutorial|arm-cortex-m-bare-metal-assembler/i,
+    intel: {
+      domain: 'Embedded',
+      difficulty: 1,
+    },
+  },
+  {
+    match:
+      /stm32rtos|bare-metal-rtos|build_your_own_realTime_os|stm32-from-scratch|rtic|osmium|embedded-network-programming/i,
+    intel: {
+      domain: 'Embedded',
+      difficulty: 3,
+    },
+  },
+  {
+    match: /micrograd/i,
+    intel: {
+      domain: 'AI & ML',
+      difficulty: 1,
+      math: ['Scalar Derivatives & Chain Rule'],
+      dsa: ['Expression DAG (Directed Acyclic Graph)'],
+      core: ['Forward Pass, Topological Sort & Reverse-Mode Autodiff'],
+      tip: 'Start with a scalar Value node supporting `+`, `*`, and `tanh` before building MLPs.',
+    },
+  },
+  {
+    match: /llama2\.c|gaxler\/llama2\.rs/i,
+    intel: {
+      domain: 'AI & ML',
+      difficulty: 2,
+      math: ['Matrix-Vector Multiply, RoPE, RMSNorm & Softmax'],
+      dsa: ['Flat Weight Buffers & KV-Cache Arrays'],
+      core: ['BPE Tokenizer, Single-File Transformer Forward Pass'],
+      tip: 'Verify RoPE positional rotation and KV-cache indexing on a tiny stories model first.',
+    },
+  },
+  {
+    match:
+      /ggml|llama\.cpp|whisper\.cpp|darknet|huggingface\/candle|tracel-ai\/burn|srush\/llama2\.rs/i,
+    intel: {
+      domain: 'AI & ML',
+      difficulty: 4,
+      math: ['Quantization Math, SIMD Tensor Algebra & Attention'],
+      dsa: ['Aligned Tensor Graphs, Memory Arenas & Kernel Schedules'],
+      core: ['Quantized MatMul, Hardware Backends (CPU SIMD/CUDA/WGPU)'],
+      tip: 'Study tensor memory strides and quantization block layouts before writing kernels.',
     },
   },
   {
@@ -830,7 +880,7 @@ export function enrichTutorial(
   const hasCppOrRust = languages.some((l) => /^(c\+\+|rust)$/i.test(l));
 
   const isEasyStarter =
-    /asmtutor|nasmtutorial|assemblytutorials|simplebash|basic-shell|basic-c-projects|tic-tac-toe|snake-c|simple-snake-game-c|game of life|rust-grep|json_parser|command line apps in rust|writing a command line tool in rust|write a hash table|write a shell in c|shell workshop|discovery-mb2|discovery book|adventures in rust|lolcat|cowsay|chip-?8|too many linked lists|ratatui|beginner/i.test(
+    /asmtutor|nasmtutorial|assemblytutorials|simplebash|basic-shell|basic-c-projects|tic-tac-toe|snake-c|simple-snake-game-c|game of life|rust-grep|json_parser|command line apps in rust|writing a command line tool in rust|write a hash table|write a shell in c|shell workshop|discovery-mb2|discovery book|adventures in rust|lolcat|cowsay|chip-?8|too many linked lists|ratatui|beginner|micrograd|arm-assembly-programming|esp32-c3_button_driver|arm-stm32-bare-metal-examples|rp2350-riscv-asm-tutorial|arm-cortex-m-bare-metal-assembler/i.test(
       target,
     );
 
