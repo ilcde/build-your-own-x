@@ -148,7 +148,7 @@
     <nav aria-label="Elsewhere" class="elsewhere">
       <span class="session-tag" aria-hidden="true">tty0</span>
       <a
-        href="https://github.com/kjj6198/build-your-own-x"
+        href="https://github.com/ilcde/build-your-own-x"
         aria-label="Source on GitHub"
       >
         <GithubLogo aria-hidden="true" />
@@ -250,8 +250,7 @@
   <footer class="colophon">
     <p>
       Know a tutorial that belongs here?
-      <a href="https://github.com/kjj6198/build-your-own-x">Add it on GitHub</a
-      >.
+      <a href="https://github.com/ilcde/build-your-own-x">Add it on GitHub</a>.
     </p>
     <p>
       The list is dedicated to the public domain under

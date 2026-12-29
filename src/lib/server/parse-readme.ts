@@ -9,7 +9,7 @@ import type {
 } from '#lib/catalog.ts';
 
 const ANY_LANGUAGE = 'Any language';
-const README_URL = 'https://github.com/kjj6198/build-your-own-x/blob/master/';
+const README_URL = 'https://github.com/ilcde/build-your-own-x/blob/master/';
 
 export function parseReadme(markdown: string): Catalog {
   // Same slugs GitHub generates, so links to README anchors keep working here.
