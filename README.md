@@ -60,6 +60,8 @@ It's a great way to learn.
 * [**Java**: _How to create your own simple 3D render engine in pure Java_](http://blog.rogach.org/2015/08/how-to-create-your-own-simple-3d-render.html)
 * [**JavaScript / Pseudocode**: _Computer Graphics from scratch_](http://www.gabrielgambetta.com/computer-graphics-from-scratch/introduction.html)
 * [**Python**: _A 3D Modeller_](http://aosabook.org/en/500L/a-3d-modeller.html)
+* [**Rust**: _Ray Tracing in One Weekend in Rust_](https://github.com/dps/rust-raytracer)
+* [**Rust**: _Educational Ray Tracer with BVH in Rust_](https://github.com/matklad/rustraytracer)
 
 #### Build your own `AI Model`
 * [**Python**: _A Large Language Model (LLM)_](https://github.com/rasbt/LLMs-from-scratch)
@@ -82,6 +84,7 @@ It's a great way to learn.
 * [**Nim**: _Writing a Bencode Parser_](https://xmonader.github.io/nimdays/day02_bencode.html)
 * [**Node.js**: _Write your own bittorrent client_](https://allenkim67.github.io/programming/2016/05/04/how-to-make-your-own-bittorrent-client.html)
 * [**Python**: _A BitTorrent client in Python 3.5_](http://markuseliasson.se/article/bittorrent-in-python/)
+* [**Rust**: _Building a BitTorrent Client from Scratch in Rust_](https://github.com/jonhoo/codecrafters-bittorrent-rust)
 
 #### Build your own `Blockchain / Cryptocurrency`
 
@@ -158,6 +161,7 @@ It's a great way to learn.
 * [**Go**: _Database basics: writing a SQL database from scratch in Go_](https://notes.eatonphil.com/database-basics.html)
 * [**Ruby**: _Build Your Own Redis_](https://rohitpaulk.com/articles/redis-0)
 * [**C**: _Writing a Time Series Database from scratch_](https://web.archive.org/web/20210803115658/https://fabxc.org/tsdb/)
+* [**Rust**: _SteelDB: Building a SQLite-like Database in Rust_](https://github.com/paolorechia/steeldb)
 
 #### Build your own `Docker`
 
@@ -167,6 +171,7 @@ It's a great way to learn.
 * [**Python**: _A workshop on Linux containers: Rebuild Docker from Scratch_](https://github.com/Fewbytes/rubber-docker)
 * [**Python**: _A proof-of-concept imitation of Docker, written in 100% Python_](https://github.com/tonybaloney/mocker)
 * [**Shell**: _Docker implemented in around 100 lines of bash_](https://github.com/p8952/bocker)
+* [**Rust**: _Crabcan: Writing a Container in Rust_](https://github.com/litchipi/crabcan)
 
 #### Build your own `Emulator / Virtual Machine`
 
@@ -203,6 +208,9 @@ It's a great way to learn.
 
 #### Build your own `Game`
 
+* [**Assembly**: _Bootsector Snake in 512 bytes of x86 Assembly_](https://gist.github.com/petrol91/e3f0efecbcf08c02c612)
+* [**Assembly**: _Ping-Pong in x86 Boot-Sector Assembly_](https://github.com/Zikria11/pingpong-in-assembly)
+* [**Assembly**: _Tetris in Pure 32-bit x86 Assembly (FASM)_](https://github.com/just-nobody/tetris-asm)
 * [**C**: _Handmade Hero_](https://handmadehero.org/)
 * [**C**: _How to Program an NES game in C_](https://nesdoug.com/)
 * [**C**: _Chess Engine In C_](https://www.youtube.com/playlist?list=PLZ1QII7yudbc-Ky058TEaOstZHVbT-2hg) [video]
@@ -218,6 +226,7 @@ It's a great way to learn.
 * [**C++**: _Remaking Cavestory in C++_](https://www.youtube.com/watch?v=ETvApbD5xRo&list=PLNOBk_id22bw6LXhrGfhVwqQIa-M2MsLa) [video]
 * [**C++**: _Reconstructing Cave Story_](https://www.youtube.com/playlist?list=PL006xsVEsbKjSKBmLu1clo85yLrwjY67X) [video]
 * [**C++**: _Space Invaders from Scratch_](http://nicktasios.nl/posts/space-invaders-from-scratch-part-1.html)
+* [**C++**: _The Cherno's Game Engine Series_](https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb) [video]
 * [**C#**: _Learn C# by Building a Simple RPG_](http://scottlilly.com/learn-c-by-building-a-simple-rpg-index/)
 * [**C#**: _Creating a Roguelike Game in C#_](https://roguesharp.wordpress.com/)
 * [**C#**: _Build a C#/WPF RPG_](https://scottlilly.com/build-a-cwpf-rpg/)
@@ -248,10 +257,13 @@ It's a great way to learn.
 * [**Python**: _Write yourself a Git!_](https://wyag.thb.lt/)
 * [**Python**: _ugit: Learn Git Internals by Building Git Yourself_](https://www.leshenko.net/p/ugit/)
 * [**Ruby**: _Rebuilding Git in Ruby_](https://robots.thoughtbot.com/rebuilding-git-in-ruby)
+* [**Rust**: _Implementing Git Plumbing From Scratch in Rust_](https://github.com/jonhoo/codecrafters-git-rust)
 
 #### Build your own `Memory Allocator`
 
 * [**C**: _Malloc is not magic -- Implementing your own memory allocator_](https://medium.com/p/e0354e914402)
+* [**C**: _Implementing a Thread-Safe Memory Allocator in C_](https://github.com/implement-from-scratch/memory-allocator-c)
+* [**C++**: _Writing a Custom Slab-Based Memory Allocator in C++_](https://github.com/TomaszRewak/cpp-allocator)
 
 #### Build your own `Network Stack`
 
@@ -262,6 +274,7 @@ It's a great way to learn.
 
 #### Build your own `Neural Network`
 
+* [**C++**: _Neural Network from Scratch in C++_](https://github.com/SorawitChok/Neural-Network-from-scratch-in-Cpp)
 * [**C#**: _Neural Network OCR_](https://www.codeproject.com/Articles/11285/Neural-Network-OCR)
 * [**F#**: _Building Neural Networks in F#: Part 1_](https://medium.com/data-science/building-neural-networks-in-f-part-1-a2832ae972e6)
 * [**F#**: _Building Neural Networks in F#: Part 2_](https://medium.com/data-science/building-neural-networks-in-f-part-2-training-evaluation-5e3a68889da6)
@@ -296,6 +309,7 @@ It's a great way to learn.
 * [**C**: _Hack the virtual memory_](https://blog.holbertonschool.com/hack-the-virtual-memory-c-strings-proc/)
 * [**C**: _Learning operating system development using Linux kernel and Raspberry Pi_](https://github.com/s-matyukevich/raspberry-pi-os)
 * [**C**: _Operating systems development for Dummies_](https://medium.com/@lduck11007/operating-systems-development-for-dummies-3d4d786e8ac)
+* [**C / Assembly**: _Operating System in 1,000 Lines (RISC-V)_](https://operating-system-in-1000-lines.vercel.app/en/)
 * [**C++**: _Write your own Operating System_](https://www.youtube.com/playlist?list=PLHh55M_Kq4OApWScZyPl5HhgsTJS9MZ6M) [video]
 * [**C++**: _Writing a Bootloader_](http://3zanders.co.uk/2017/10/13/writing-a-bootloader/)
 * [**Rust**: _Writing an OS in Rust_](https://os.phil-opp.com/)
@@ -322,12 +336,17 @@ It's a great way to learn.
 
 * [**(any)**: _mal - Make a Lisp_](https://github.com/kanaka/mal#mal---make-a-lisp)
 * [**Assembly**: _Jonesforth_](https://github.com/nornagon/jonesforth/blob/master/jonesforth.S)
+* [**Assembly**: _SectorLISP: A 512-byte LISP Interpreter in x86 Assembly_](https://justine.lol/sectorlisp)
+* [**Assembly**: _Learning x86-64 Assembly by Building a Brainfuck Interpreter_](https://github.com/sidstuff/learnasm)
+* [**Assembly**: _An x86-64 Brainfuck Compiler to Native Machine Code_](https://github.com/skeeto/bf-x86)
 * [**C**: _Baby's First Garbage Collector_](http://journal.stuffwithstuff.com/2013/12/08/babys-first-garbage-collector/)
 * [**C**: _Build Your Own Lisp: Learn C and build your own programming language in 1000 lines of code_](http://www.buildyourownlisp.com/)
 * [**C**: _Writing a Simple Garbage Collector in C_](http://maplant.com/gc.html)
 * [**C**: _C interpreter that interprets itself._](https://github.com/lotabout/write-a-C-interpreter)
 * [**C**: _A C & x86 version of the "Let's Build a Compiler" by Jack Crenshaw_](https://github.com/lotabout/Let-s-build-a-compiler)
 * [**C**: _A journey explaining how to build a compiler from scratch_](https://github.com/DoctorWkt/acwj)
+* [**C**: _chibicc: A Small C Compiler_](https://github.com/rui314/chibicc)
+* [**C**: _clox: A Bytecode Virtual Machine in C (Crafting Interpreters)_](https://github.com/munificent/craftinginterpreters)
 * [**C++**: _Writing Your Own Toy Compiler Using Flex_](https://gnuu.org/2009/09/18/writing-your-own-toy-compiler/)
 * [**C++**: _How to Create a Compiler_](https://www.youtube.com/watch?v=eF9qWbuQLuw) [video]
 * [**C++**: _Kaleidoscope: Implementing a Language with LLVM_](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html)
@@ -372,6 +391,7 @@ It's a great way to learn.
 * [**JavaScript**: _Implementing a Regular Expression Engine_](https://deniskyashif.com/2019/02/17/implementing-a-regular-expression-engine/) 
 * [**Perl**: _How Regexes Work_](https://perl.plover.com/Regex/article.html)
 * [**Python**: _Build Your Own Regular Expression Engines: Backtracking, NFA, DFA_](https://build-your-own.org/b2a/r0_intro)
+* [**Rust**: _Writing a Pike VM & DFA Regex Engine from Scratch in Rust_](https://github.com/AbdeldjalilChougui/regex-engine)
 * [**Scala**: _No Magic: Regular Expressions_](https://rcoh.svbtle.com/no-magic-regular-expressions)
 
 #### Build your own `Search Engine`
@@ -392,6 +412,7 @@ It's a great way to learn.
 * [**C**: Write a shell in C](https://danishpraka.sh/posts/write-a-shell/)
 * [**Go**: _Writing a simple shell in Go_](https://sj14.gitlab.io/post/2018-07-01-go-unix-shell/)
 * [**Rust**: _Build Your Own Shell using Rust_](https://www.joshmcguigan.com/blog/build-your-own-shell-rust/)
+* [**Rust**: _A Unix Shell from Scratch in Rust_](https://github.com/JoshElkind/rust-shell-from-scratch)
 
 #### Build your own `Template Engine`
 
@@ -426,6 +447,8 @@ It's a great way to learn.
 
 #### Build your own `Web Server`
 
+* [**Assembly**: _Building an HTTP Server in x86_64 Assembly (Linux)_](https://zakharii.dev/blog/building-an-http-server-in-assembly/)
+* [**Assembly**: _HTTP-ASM64: A Minimalist HTTP Server in NASM x86-64_](https://github.com/barrettotte/HTTP-ASM64)
 * [**C#**: _Writing a Web Server from Scratch_](https://www.codeproject.com/Articles/859108/Writing-a-Web-Server-from-Scratch)
 * [**Node.js**: _Build Your Own Web Server From Scratch In JavaScript_](https://build-your-own.org/webserver/)
 * [**Node.js**: _Let's code a web server from scratch with NodeJS Streams_](https://www.codementor.io/@ziad-saab/let-s-code-a-web-server-from-scratch-with-nodejs-streams-h4uc9utji)
@@ -438,6 +461,8 @@ It's a great way to learn.
 * [**Python**: _Implementing a RESTful Web API with Python & Flask_](http://blog.luisrei.com/articles/flaskrest.html)
 * [**Ruby**: _Building a simple websockets server from scratch in Ruby_](http://blog.honeybadger.io/building-a-simple-websockets-server-from-scratch-in-ruby/)
 * [**C**: Build a HTTP Server from Scratch in C](https://medium.com/from-the-scratch/http-server-what-do-you-need-to-know-to-build-a-simple-http-server-from-scratch-d1ef8945e4fa)
+* [**C++**: _Building a High-Concurrency HTTP Server from Scratch in C++_](https://trung.quest/posts/http-server-from-scratch/)
+* [**Rust**: _A Zero-Dependency Multi-Threaded HTTP/1.1 Server in Rust_](https://github.com/ismoilovdevml/web-server-rust)
 
 #### Build your own `IoT`
 
@@ -514,6 +539,7 @@ It's a great way to learn.
 * [**Rust**: _Building a DNS server in Rust_](https://github.com/EmilHernvall/dnsguide/blob/master/README.md)
 * [**Rust**: _Writing Scalable Chat Service from Scratch_](https://nbaksalyar.github.io/2015/07/10/writing-chat-in-rust.html)
 * [**Rust**: _WebGL + Rust: Basic Water Tutorial_](https://www.chinedufn.com/3d-webgl-basic-water-tutorial/)
+* [**Rust**: _Learn Rust With Entirely Too Many Linked Lists_](https://rust-unofficial.github.io/too-many-lists/)
 * [**TypeScript**: _Tiny Package Manager: Learns how npm or Yarn works_](https://github.com/g-plane/tiny-package-manager)
 * [**C#**: _Build Your Own LINQ Implementation_](https://codeblog.jonskeet.uk/category/edulinq/)
 * [_Build an 8-bit computer from Scratch_](https://github.com/danistefanovic/build-your-own-x/issues/415)

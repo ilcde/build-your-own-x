@@ -30,7 +30,7 @@
 </script>
 
 <div class="filter" role="group" aria-labelledby="language-filter-label">
-  <span id="language-filter-label" class="label">Language</span>
+  <span id="language-filter-label" class="label">--lang</span>
   <div class="chips">
     {#each shown as { name, count } (name)}
       <button
@@ -65,11 +65,11 @@
   }
 
   .label {
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
   }
 
   .chips {
@@ -84,11 +84,12 @@
     align-items: baseline;
     gap: 0.375rem;
     min-height: 2rem;
-    padding: 0.25rem 0.75rem;
+    padding: 0.25rem 0.6875rem;
     border: 1px solid var(--color-border-strong);
-    border-radius: 999px;
+    border-radius: 0.375rem;
     background: transparent;
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     line-height: 1.4;
     transition:
       background-color 150ms,

@@ -136,8 +136,17 @@
 
 <div class="page">
   <header class="masthead">
-    <a href="/" class="wordmark">Build your own <em>X</em></a>
+    <a href="/" class="wordmark">
+      <span class="dots" aria-hidden="true">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-amber"></span>
+        <span class="dot dot-green"></span>
+      </span>
+      <span class="prompt" aria-hidden="true">~/</span>Build your own
+      <em>X</em><span class="cursor" aria-hidden="true">_</span>
+    </a>
     <nav aria-label="Elsewhere" class="elsewhere">
+      <span class="session-tag" aria-hidden="true">tty0</span>
       <a
         href="https://github.com/kjj6198/build-your-own-x"
         aria-label="Source on GitHub"
@@ -151,15 +160,22 @@
   </header>
 
   <div class="hero">
-    <img
-      class="feynman"
-      src="/feynman.png"
-      alt="Richard Feynman at a blackboard: What I cannot create, I do not understand"
-      width="1123"
-      height="629"
-      fetchpriority="high"
-    />
+    <figure class="terminal-frame">
+      <div class="terminal-bar" aria-hidden="true">
+        <span class="terminal-title">cat ./feynman.txt</span>
+        <span class="terminal-meta">1123x629 · CC0</span>
+      </div>
+      <img
+        class="feynman"
+        src="/feynman.png"
+        alt="Richard Feynman at a blackboard: What I cannot create, I do not understand"
+        width="1123"
+        height="629"
+        fetchpriority="high"
+      />
+    </figure>
     <p class="lede">
+      <span class="prompt-arrow" aria-hidden="true">$</span>
       {catalog.tutorialCount} guides to rebuilding the technology you use every day,
       from databases and shells to operating systems. Pick a topic and a language,
       then build it from scratch.
@@ -167,7 +183,7 @@
   </div>
 
   <nav class="sidebar" aria-labelledby="sidebar-title">
-    <h2 id="sidebar-title" class="sidebar-title">Topics</h2>
+    <h2 id="sidebar-title" class="sidebar-title">// topics</h2>
     <TopicIndex {sections} {activeId} />
   </nav>
 
@@ -183,11 +199,12 @@
         Topics
       </button>
       <label class="search">
+        <span class="search-prompt" aria-hidden="true">$</span>
         <MagnifyingGlass class="search-icon" aria-hidden="true" />
         <span class="visually-hidden">Search guides</span>
         <input
           type="search"
-          placeholder="Search guides"
+          placeholder="grep guides (e.g. rust, kernel, compiler)..."
           autocomplete="off"
           spellcheck="false"
           bind:value={query}
@@ -199,9 +216,9 @@
       </label>
       <p class="status" role="status">
         {#if isFiltered}
-          <strong>{visibleCount}</strong> of {catalog.tutorialCount} guides
+          [<strong>{visibleCount}</strong>/{catalog.tutorialCount}]
         {:else}
-          {catalog.tutorialCount} guides
+          [{catalog.tutorialCount} guides]
         {/if}
       </p>
     </div>
@@ -210,6 +227,7 @@
 
     {#if visibleCount === 0}
       <div class="empty">
+        <p class="empty-code" aria-hidden="true">exit 1 · 0 matches</p>
         <p class="empty-title">
           No guides match
           {#if query.trim()}“{query.trim()}”{/if}
@@ -217,7 +235,7 @@
         </p>
         <p>Try fewer words, or another language.</p>
         <button type="button" class="clear" onclick={clearFilters}>
-          Clear search and filters
+          $ reset --filters
         </button>
       </div>
     {/if}
@@ -308,20 +326,86 @@
   }
 
   .wordmark {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-decoration: none;
   }
 
+  .dots {
+    display: inline-flex;
+    gap: 0.35rem;
+    margin-right: 0.5rem;
+  }
+
+  .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    opacity: 0.85;
+  }
+
+  .dot-red {
+    background: oklch(0.65 0.2 25);
+  }
+
+  .dot-amber {
+    background: oklch(0.76 0.15 80);
+  }
+
+  .dot-green {
+    background: var(--color-accent);
+  }
+
+  .prompt {
+    color: var(--color-text-secondary);
+  }
+
   .wordmark em {
+    font-style: normal;
     color: var(--color-accent);
+  }
+
+  .cursor {
+    color: var(--color-accent);
+    animation: blink 1.1s steps(1, end) infinite;
+  }
+
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      animation: none;
+    }
   }
 
   .elsewhere {
     display: flex;
+    align-items: center;
     gap: 0.25rem;
+  }
+
+  .session-tag {
+    margin-right: 0.5rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
   }
 
   .elsewhere a {
@@ -354,18 +438,48 @@
     padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
   }
 
-  .feynman {
+  .terminal-frame {
     grid-column: 1 / -1;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 0.5rem;
+    background: var(--color-bg-sunken);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.875rem;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .terminal-title {
+    color: var(--color-accent);
+  }
+
+  .feynman {
+    display: block;
     width: 100%;
     height: auto;
   }
 
   .lede {
     grid-column: 2;
-    max-width: 34rem;
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-    line-height: 1.5;
+    max-width: 36rem;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+    line-height: 1.55;
     text-wrap: pretty;
+  }
+
+  .prompt-arrow {
+    margin-right: 0.35rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-accent);
   }
 
   .sidebar {
@@ -381,11 +495,12 @@
 
   .sidebar-title {
     margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-text-secondary);
+    color: var(--color-accent);
   }
 
   main {
@@ -415,11 +530,21 @@
     align-items: center;
   }
 
-  .search :global(.search-icon) {
+  .search-prompt {
     position: absolute;
     left: 0.875rem;
-    width: 1.125rem;
-    height: 1.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    pointer-events: none;
+  }
+
+  .search :global(.search-icon) {
+    position: absolute;
+    left: 1.875rem;
+    width: 1rem;
+    height: 1rem;
     color: var(--color-text-secondary);
     pointer-events: none;
   }
@@ -427,11 +552,12 @@
   input {
     width: 100%;
     height: 2.75rem;
-    padding: 0 2.75rem 0 2.625rem;
+    padding: 0 2.75rem 0 3.35rem;
     border: 1px solid var(--color-border-strong);
-    border-radius: 0.5rem;
+    border-radius: 0.375rem;
     background: var(--color-bg-sunken);
-    font-size: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
     transition:
       border-color 150ms,
       background-color 150ms;
@@ -479,14 +605,15 @@
 
   .status {
     min-width: 7.5rem;
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
     text-align: right;
     color: var(--color-text-secondary);
   }
 
   .status strong {
-    color: var(--color-text);
+    color: var(--color-accent);
   }
 
   .topics-button,
@@ -539,8 +666,17 @@
     display: grid;
     justify-items: start;
     gap: 0.5rem;
-    padding: 3rem 0;
+    padding: 2rem 1.25rem;
+    border: 1px dashed var(--color-border-strong);
+    border-radius: 0.5rem;
+    background: var(--color-bg-sunken);
     color: var(--color-text-secondary);
+  }
+
+  .empty-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-prompt);
   }
 
   .empty-title {
@@ -552,6 +688,8 @@
 
   .clear {
     margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
   }
 
   .colophon {
@@ -661,6 +799,10 @@
   }
 
   @media (max-width: 40rem) {
+    .session-tag {
+      display: none;
+    }
+
     .status {
       position: absolute;
       width: 1px;

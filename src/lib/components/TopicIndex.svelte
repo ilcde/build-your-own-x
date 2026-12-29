@@ -48,8 +48,10 @@
 
   .number,
   .count {
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
   }
 
   .entry:hover {

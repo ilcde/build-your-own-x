@@ -55,6 +55,7 @@
   }
 
   .number {
+    font-family: var(--font-mono);
     font-size: 0.875rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -71,6 +72,7 @@
   }
 
   .count {
+    font-family: var(--font-mono);
     font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
     color: var(--color-text-secondary);
@@ -105,7 +107,8 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.75rem;
-    font-size: 0.8125rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--color-text-secondary);
   }
 
@@ -119,6 +122,7 @@
     letter-spacing: 0.06em;
     font-size: 0.6875rem;
     font-weight: 600;
+    color: var(--color-prompt);
     align-self: center;
   }
 
