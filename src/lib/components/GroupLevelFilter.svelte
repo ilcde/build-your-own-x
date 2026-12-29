@@ -1,5 +1,6 @@
 <script lang="ts">
   import {
+    type AsmArch,
     type DifficultyLevel,
     type DomainGroup,
     type NamedCount,
@@ -18,8 +19,10 @@
   let {
     domains,
     difficulties,
+    asmCounts,
     selectedDomains,
     selectedLevels,
+    selectedAsm,
     statusFilter,
     onStatusChange,
     doneCount,
@@ -28,8 +31,10 @@
   }: {
     domains: NamedCount<DomainGroup>[];
     difficulties: { level: DifficultyLevel; label: string; count: number }[];
+    asmCounts: NamedCount<AsmArch>[];
     selectedDomains: SvelteSet<DomainGroup>;
     selectedLevels: SvelteSet<DifficultyLevel>;
+    selectedAsm: SvelteSet<AsmArch>;
     statusFilter: StatusFilter;
     onStatusChange: (status: StatusFilter) => void;
     doneCount: number;
@@ -47,6 +52,11 @@
   function toggleLevel(level: DifficultyLevel) {
     if (selectedLevels.has(level)) selectedLevels.delete(level);
     else selectedLevels.add(level);
+  }
+
+  function toggleAsm(arch: AsmArch) {
+    if (selectedAsm.has(arch)) selectedAsm.delete(arch);
+    else selectedAsm.add(arch);
   }
 </script>
 
@@ -87,6 +97,23 @@
         >
           <span class="lvl">L{level}</span>
           {LEVEL_LABELS[locale][level]}<span class="count">{count}</span>
+        </button>
+      {/each}
+    </div>
+  </div>
+
+  <div class="filter" role="group" aria-labelledby="asm-filter-label">
+    <span id="asm-filter-label" class="label">{t.asmLabel}</span>
+    <div class="chips">
+      {#each asmCounts as { name, count } (name)}
+        <button
+          type="button"
+          class="chip"
+          aria-pressed={selectedAsm.has(name)}
+          aria-label="{name}, {formatCount(count, locale)}"
+          onclick={() => toggleAsm(name)}
+        >
+          {name}<span class="count">{count}</span>
         </button>
       {/each}
     </div>

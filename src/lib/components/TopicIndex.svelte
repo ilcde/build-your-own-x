@@ -1,11 +1,13 @@
 <script lang="ts">
   import {
+    type AsmArch,
     type DifficultyLevel,
     type DomainGroup,
     type GroupBy,
     type Section,
   } from '#lib/catalog.ts';
   import {
+    ASM_LABELS,
     DOMAIN_LABELS,
     formatCount,
     LEVEL_LABELS,
@@ -36,6 +38,9 @@
         const lvl = Number(m[1]) as DifficultyLevel;
         return `L${lvl} · ${LEVEL_LABELS[locale][lvl]}`;
       }
+    }
+    if (groupBy === 'assembly') {
+      return ASM_LABELS[locale][section.name as AsmArch] ?? section.name;
     }
     return section.name;
   }

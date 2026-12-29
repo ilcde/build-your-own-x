@@ -1,9 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import {
+    ASM_ARCHS,
     DOMAIN_ORDER,
     filterCatalog,
     mergeCatalog,
+    type AsmArch,
     type DifficultyLevel,
     type DomainGroup,
     type GroupBy,
@@ -57,6 +59,14 @@
   const selected = new SvelteSet<string>();
   const selectedDomains = new SvelteSet<DomainGroup>();
   const selectedLevels = new SvelteSet<DifficultyLevel>();
+  const selectedAsm = new SvelteSet<AsmArch>();
+
+  const asmCounts = $derived(
+    ASM_ARCHS.map((name) => ({
+      name,
+      count: catalog.languages.find((l) => l.name === name)?.count ?? 0,
+    })),
+  );
 
   const rawSections = $derived(
     filterCatalog(
@@ -66,6 +76,7 @@
         languages: selected,
         domains: selectedDomains,
         levels: selectedLevels,
+        asmArchs: selectedAsm,
       },
       groupBy,
     ),
@@ -92,6 +103,7 @@
       selected.size > 0 ||
       selectedDomains.size > 0 ||
       selectedLevels.size > 0 ||
+      selectedAsm.size > 0 ||
       statusFilter !== 'all',
   );
 
@@ -107,6 +119,7 @@
   let submitModals: SubmitModerationModals;
 
   const DOMAIN_SET = new Set<string>(DOMAIN_ORDER);
+  const ASM_SET = new Set<string>(ASM_ARCHS);
 
   // Prerendered HTML has no query string, so filters from a shared link or a
   // history entry are applied after hydration to avoid a hydration mismatch.
@@ -115,7 +128,9 @@
     query = params.get('q') ?? '';
     const viewParam = params.get('view');
     groupBy =
-      viewParam === 'topic' || viewParam === 'difficulty'
+      viewParam === 'topic' ||
+      viewParam === 'difficulty' ||
+      viewParam === 'assembly'
         ? viewParam
         : 'domain';
 
@@ -131,6 +146,11 @@
     for (const lvl of params.getAll('level')) {
       const n = Number(lvl);
       if (n >= 1 && n <= 4) selectedLevels.add(n as DifficultyLevel);
+    }
+
+    selectedAsm.clear();
+    for (const arch of params.getAll('asm')) {
+      if (ASM_SET.has(arch)) selectedAsm.add(arch as AsmArch);
     }
 
     restoredFromUrl = true;
@@ -291,6 +311,7 @@
     url.searchParams.delete('lang');
     url.searchParams.delete('group');
     url.searchParams.delete('level');
+    url.searchParams.delete('asm');
     url.searchParams.delete('view');
 
     if (query.trim()) url.searchParams.set('q', query.trim());
@@ -300,6 +321,7 @@
       url.searchParams.append('group', group);
     for (const level of selectedLevels)
       url.searchParams.append('level', String(level));
+    for (const arch of selectedAsm) url.searchParams.append('asm', arch);
 
     if (url.href !== current.href) {
       goto(url, { shallow: true, replace: true });
@@ -327,6 +349,7 @@
     selected.clear();
     selectedDomains.clear();
     selectedLevels.clear();
+    selectedAsm.clear();
     searchInput.focus();
   }
 
@@ -507,7 +530,9 @@
         ? t.sidebarGroups
         : groupBy === 'difficulty'
           ? t.sidebarLevels
-          : t.sidebarTopics}
+          : groupBy === 'assembly'
+            ? t.sidebarAsm
+            : t.sidebarTopics}
     </h2>
     <TopicIndex {sections} {activeId} {locale} {groupBy} />
   </nav>
@@ -596,14 +621,24 @@
         >
           {t.viewDifficulty}
         </button>
+        <button
+          type="button"
+          class="view-tab"
+          aria-pressed={groupBy === 'assembly'}
+          onclick={() => (groupBy = 'assembly')}
+        >
+          {t.viewAssembly}
+        </button>
       </div>
     </div>
 
     <GroupLevelFilter
       domains={catalog.domains}
       difficulties={catalog.difficulties}
+      {asmCounts}
       {selectedDomains}
       {selectedLevels}
+      {selectedAsm}
       {statusFilter}
       onStatusChange={(s) => (statusFilter = s)}
       doneCount={activeCompleted.size}
@@ -621,6 +656,7 @@
           {#if query.trim()}“{query.trim()}”{/if}
           {#if selected.size > 0}· {[...selected].join(', ')}{/if}
           {#if selectedDomains.size > 0}· {[...selectedDomains].join(', ')}{/if}
+          {#if selectedAsm.size > 0}· {[...selectedAsm].join(', ')}{/if}
         </p>
         <p>{t.emptySub}</p>
         <button type="button" class="clear" onclick={clearFilters}>

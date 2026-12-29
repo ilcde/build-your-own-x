@@ -1,6 +1,21 @@
-import type { DifficultyLevel, DomainGroup } from '#lib/catalog.ts';
+import type { AsmArch, DifficultyLevel, DomainGroup } from '#lib/catalog.ts';
 
 export type Locale = 'en' | 'vi';
+
+export const ASM_LABELS: Record<Locale, Record<AsmArch, string>> = {
+  en: {
+    'RISC-V': 'RISC-V Assembly',
+    ARM: 'ARM / ARM64 Assembly',
+    x86: 'x86 / x86-64 Assembly',
+    '6502': '6502 Assembly (NES / C64)',
+  },
+  vi: {
+    'RISC-V': 'Assembly RISC-V',
+    ARM: 'Assembly ARM / ARM64',
+    x86: 'Assembly x86 / x86-64',
+    '6502': 'Assembly 6502 (NES / C64)',
+  },
+};
 
 export const DOMAIN_LABELS: Record<Locale, Record<DomainGroup, string>> = {
   en: {
@@ -49,6 +64,7 @@ export const TEXT = {
     sidebarGroups: '// groups',
     sidebarLevels: '// levels',
     sidebarTopics: '// topics',
+    sidebarAsm: '// assembly arch',
     indexBtn: 'Index',
     searchPlaceholder:
       'grep guides, math, dsa (e.g. b+tree, rust, embedded)...',
@@ -60,8 +76,10 @@ export const TEXT = {
     viewDomain: 'By Domain (Embedded, Backend, App...)',
     viewTopic: 'By Topic',
     viewDifficulty: 'Easy → Hard (All)',
+    viewAssembly: 'By Assembly (RISC-V, ARM, x86, 6502)',
     groupLabel: '--group',
     levelLabel: '--level',
+    asmLabel: '--asm',
     langLabel: '--lang',
     statusLabel: '--status',
     statusAll: 'All',
@@ -160,6 +178,7 @@ export const TEXT = {
     sidebarGroups: '// nhóm',
     sidebarLevels: '// cấp độ',
     sidebarTopics: '// chủ đề',
+    sidebarAsm: '// kiến trúc asm',
     indexBtn: 'Mục lục',
     searchPlaceholder: 'tìm project, toán, dsa (vd: b+tree, rust, embedded)...',
     searchLabel: 'Tìm hướng dẫn',
@@ -170,8 +189,10 @@ export const TEXT = {
     viewDomain: 'Theo Nhóm (Embedded, Backend, App...)',
     viewTopic: 'Theo Chủ đề',
     viewDifficulty: 'Dễ → Khó (Tất cả)',
+    viewAssembly: 'Theo Assembly (RISC-V, ARM, x86, 6502)',
     groupLabel: '--nhóm',
     levelLabel: '--độ khó',
+    asmLabel: '--asm',
     langLabel: '--ngôn ngữ',
     statusLabel: '--tiến độ',
     statusAll: 'Tất cả',

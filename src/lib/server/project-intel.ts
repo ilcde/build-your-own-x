@@ -838,6 +838,243 @@ const PATTERN_RULES: PatternRule[] = [
       tip: 'Build a read-only viewer first, then add editing/interaction incrementally.',
     },
   },
+  // 6502 Assembly Progression (Beginner -> Expert)
+  {
+    match:
+      /easy6502|easy 6502|learn6502|steve6502|8bitworkshop|6502-program-1/i,
+    intel: {
+      domain: 'Embedded',
+      difficulty: 1,
+      math: ['Hexadecimal ($00-$FF) & 8-bit Two’s Complement'],
+      dsa: ['Zero-Page Pointers & Fixed Sprite/Tile Arrays'],
+      core: [
+        '6502 Registers (A, X, Y, SP, PC) & Addressing Modes',
+        'Carry/Zero Status Flags & Memory-Mapped Screen/LED I/O',
+      ],
+      tip: 'Master Zero Page ($00-$FF) indexing and status flags (Z, C, N) before building games.',
+    },
+  },
+  {
+    match:
+      /famicom\.party|nes-pong|nespong|c64-tutorial|eater\.net\/6502|6502 breadboard/i,
+    intel: {
+      domain: 'Graphics & Game',
+      difficulty: 2,
+      math: ['8-bit Coordinate Arithmetic & Scanline/VBlank Timing'],
+      dsa: ['OAM Sprite Tables & Controller Input Bitmasks'],
+      core: [
+        'ca65/asm6 Segment Layouts & Hardware Vector Tables',
+        '6502 NMI VBlank Interrupts & PPU/VIA Hardware Registers',
+      ],
+      tip: 'Keep all PPU/graphics updates tightly inside the VBlank NMI window.',
+    },
+  },
+  {
+    match: /nes-development|haaspt\/nes-dev|sampaio23\/nesgame/i,
+    intel: {
+      domain: 'Graphics & Game',
+      difficulty: 3,
+      math: ['Fixed-Point Physics & Nametable Tile Coordinate Math'],
+      dsa: ['Metasprite Tables, RLE Map Compression & State Machines'],
+      core: [
+        'Scrolling Nametables, Split-Screen IRQ & Bank Switching',
+        'Audio APU Channels & Frame-Budget Optimization in ca65',
+      ],
+      tip: 'Separate game logic from NMI rendering queues so frames never tear.',
+    },
+  },
+  {
+    match: /6502-nes-emulator/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 3,
+      math: ['Hex Opcode Decoding & BCD / Overflow Flag Logic'],
+      dsa: ['64KB Flat Bus Dispatch Table & Cycle Lookup Tables'],
+      core: ['6502 Fetch-Decode-Execute Cycle & PPU Framebuffer Rendering'],
+      tip: 'Verify all 6502 addressing modes against nestest.nes golden logs first.',
+    },
+  },
+  {
+    match: /daniel5151\/anese/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 4,
+      math: ['Exact CPU/PPU Clock Ratios (3:1 NTSC) & Shift Register Math'],
+      dsa: ['Mapper Bank Maps, Scanline Shift Registers & Ring Buffers'],
+      core: [
+        'Cycle-Accurate 6502 CPU, PPU Loopy Scrolling & APU Audio',
+        'iNES Cartridge Mappers & Interrupt Edge Timing',
+      ],
+      tip: 'Test CPU, PPU NMI timing, and mapper banking independently using blargg test ROMs.',
+    },
+  },
+  // RISC-V Assembly Progression
+  {
+    match:
+      /riscv-hello-asm|riscv-assembly-introductory|github\.com\/riscv\/learn/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 1,
+      math: ['Hex Addressing & 32/64-bit Base-2/16 Arithmetic'],
+      dsa: ['Calling Convention Registers (a0-a7, t0-t6) & Stack Frames'],
+      core: [
+        'RV32I/RV64I Load-Store ISA & Linker Scripts (_start at 0x80000000)',
+        'QEMU virt Machine Bring-up & Basic UART / OpenSBI Calls',
+      ],
+      tip: 'Learn the RISC-V ABI register roles (ra, sp, s0-s11, a0-a7) early.',
+    },
+  },
+  {
+    match: /rvalp|riscv_snake|snake-sssembly-riscv|risc-vnake/i,
+    intel: {
+      domain: 'Graphics & Game',
+      difficulty: 2,
+      math: ['2D Grid Offset Math & Timer Tick Arithmetic'],
+      dsa: ['Circular Snake Segment Ring Buffers & MMIO Key Maps'],
+      core: [
+        'RISC-V Function Prologue/Epilogue & ECALL Syscalls',
+        'Simulated Framebuffers / Timer & Keyboard Interrupts',
+      ],
+      tip: 'Preserve callee-saved registers (s0-s11) cleanly on the stack inside every subroutine.',
+    },
+  },
+  {
+    match: /0x00-uart|s094392\/riscv-bare-metal|risc-v-bare-metal-fake-kernel/i,
+    intel: {
+      domain: 'Embedded',
+      difficulty: 2,
+      math: ['Bitwise Baud Divisors, Bitmasks & Register Offsets'],
+      dsa: ['Trap Vector Jump Tables & Circular UART TX/RX Buffers'],
+      core: [
+        'NS16550 UART MMIO, CSRs (mstatus, mtvec, mepc) & Trap Handlers',
+        'Bare-Metal BSS Zeroing & Stack Initialization in .S',
+      ],
+      tip: 'Use CSR instructions carefully and inspect mtvec alignment rules before enabling traps.',
+    },
+  },
+  {
+    match: /riscv-bareboot|rcore-tutorial-v3/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 4,
+      math: ['Sv39 Multi-Level Page Table Bitfields & Alignment'],
+      dsa: ['ELF64 Header Parsing, Frame Allocators & Scheduler Queues'],
+      core: [
+        'Machine/Supervisor/User Privilege Modes & OpenSBI Handoff',
+        'Sv39 Virtual Memory MMU, Context Switch & Trap Frames',
+      ],
+      tip: 'Enable Sv39 paging only after identity-mapping kernel pages and trap vectors.',
+    },
+  },
+  // ARM / ARM64 Assembly Progression
+  {
+    match: /arm64basicguide|exercism\/arm64-assembly|aarch64-playground/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 1,
+      math: ['Two’s Complement, Shift/Rotate & Condition Codes (NZCV)'],
+      dsa: ['Array/Slice Indexing & Recursive Stack Frames'],
+      core: [
+        'AArch64 X0-X30 Registers, STP/LDP Stack Pairing & Branching',
+        'Conditional Flags & Interactive Register Debugging',
+      ],
+      tip: 'Always keep the ARM64 stack pointer SP 16-byte aligned across function calls.',
+    },
+  },
+  {
+    match: /hellosilicon|arm64-book|coranac\.com\/tonc/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 2,
+      math: ['Fixed-Point Tile Math & Pointer Offset Arithmetic'],
+      dsa: ['Register Calling Conventions & VRAM Tile/OAM Structs'],
+      core: [
+        'ARM/ARM64 ABI, Syscalls (svc #0) or GBA ARM7TDMI DMA/VRAM',
+        'NEON SIMD / Thumb Mode Transitions & Linker Memory Sections',
+      ],
+      tip: 'Inspect disassembled machine code alongside registers to internalize addressing modes.',
+    },
+  },
+  {
+    match:
+      /raspi3-tutorial|rpi4-osdev|raspberrypi-bare-metal-aarch64|bulbiboot|arm64-assembly-simulator/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 3,
+      math: ['Bitwise Translation Table Descriptors & Exception Syndromes'],
+      dsa: ['Exception Vector Tables (VBAR_EL1) & Page Directories'],
+      core: [
+        'AArch64 Exception Levels (EL3 -> EL2 -> EL1 -> EL0) & MMU Setup',
+        'PL011/Mini-UART Drivers, Mailbox GPU Framebuffer & GIC IRQ',
+      ],
+      tip: 'Drop cleanly from EL2 to EL1 in boot.S and configure VBAR_EL1 before enabling MMU.',
+    },
+  },
+  {
+    match: /aarch64os|arm64hypervisor|agu-z\/asm-http-server/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 4,
+      math: ['Stage-2 IPA Page Translation & Spinlock Atomic Memory Ordering'],
+      dsa: ['Multi-Core VM Control Blocks, Poll/Socket Fd Tables & Schedulers'],
+      core: [
+        'EL2 Hypervisor Trap-and-Emulate, Multicore SMP Boot & GICv2',
+        'Direct Darwin/Linux ARM64 Socket Syscalls without libc',
+      ],
+      tip: 'Use DSB/ISB memory barriers cleanly whenever changing translation tables or boot states.',
+    },
+  },
+  // Extra x86 Projects (Beginner -> Expert)
+  {
+    match: /assembly-x86-tutorials/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 1,
+      math: ['Binary, Hex & Base Register Arithmetic'],
+      dsa: ['Flat Memory Buffers & Loop Counters'],
+      core: ['x86 NASM Syntax, Registers (EAX-EDX) & Linux Syscalls'],
+      tip: 'Trace flags (ZF, CF, SF) step-by-step inside GDB or a TUI debugger.',
+    },
+  },
+  {
+    match:
+      /lowlevelprogramming-university|basic-bootloader-assembly|hackingthebootsector|mostafaebrahimi\/calculator/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 2,
+      math: ['Segment:Offset 20-bit Real Mode Addressing (0x7C00) & BCD'],
+      dsa: ['Operator/Digit Buffers & Real-Mode Stack Parsing'],
+      core: ['16-bit Real Mode BIOS Interrupts (INT 0x10/0x13/0x16) & MBR'],
+      tip: 'Always verify the 0xAA55 boot signature and zero DS/ES/SS segments at boot.',
+    },
+  },
+  {
+    match:
+      /bootsectsnake|trisH0x2A\/snake-asm|asmsnake|pongloader|bootloader-pong|life512/i,
+    intel: {
+      domain: 'Graphics & Game',
+      difficulty: 2,
+      math: ['Bit-Packed Playfields, VRAM Offset (0xB800) & Cellular Rules'],
+      dsa: ['In-Place Ring Coordinates & Tight Register State Packing'],
+      core: ['VGA Text/Graphics Modes & 512-byte Sizecoding Optimization'],
+      tip: 'Reuse BIOS register defaults and short jumps aggressively to stay under 512 bytes.',
+    },
+  },
+  {
+    match:
+      /bootmine|x86_chess|sectorforth|forth86|woodrush\/sectorlisp|assilos|ghaiklor-os-gcc|pocketcraft512/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 3,
+      math: ['Fixed-Point Raymarching / Move Masks & Bitwise Cell Flags'],
+      dsa: ['Forth Return/Data Stacks, Cons-Cell Heaps & GDT/IDT Descriptors'],
+      core: [
+        'Threaded Code VM / Protected-Mode Paging / Boot-Sector Engines',
+        'Zero-Bloat x86 Opcode Tricks & Direct VGA Pixel Output',
+      ],
+      tip: 'Keep stack invariants crystal-clear and test each opcode path inside QEMU + Bochs.',
+    },
+  },
 ];
 
 function clampDifficulty(level: number): DifficultyLevel {
@@ -880,7 +1117,7 @@ export function enrichTutorial(
   const hasCppOrRust = languages.some((l) => /^(c\+\+|rust)$/i.test(l));
 
   const isEasyStarter =
-    /asmtutor|nasmtutorial|assemblytutorials|simplebash|basic-shell|basic-c-projects|tic-tac-toe|snake-c|simple-snake-game-c|game of life|rust-grep|json_parser|command line apps in rust|writing a command line tool in rust|write a hash table|write a shell in c|shell workshop|discovery-mb2|discovery book|adventures in rust|lolcat|cowsay|chip-?8|too many linked lists|ratatui|beginner|micrograd|arm-assembly-programming|esp32-c3_button_driver|arm-stm32-bare-metal-examples|rp2350-riscv-asm-tutorial|arm-cortex-m-bare-metal-assembler/i.test(
+    /asmtutor|nasmtutorial|assemblytutorials|assembly-x86-tutorials|simplebash|basic-shell|basic-c-projects|tic-tac-toe|snake-c|simple-snake-game-c|game of life|rust-grep|json_parser|command line apps in rust|writing a command line tool in rust|write a hash table|write a shell in c|shell workshop|discovery-mb2|discovery book|adventures in rust|lolcat|cowsay|chip-?8|too many linked lists|ratatui|beginner|micrograd|arm-assembly-programming|esp32-c3_button_driver|arm-stm32-bare-metal-examples|rp2350-riscv-asm-tutorial|arm-cortex-m-bare-metal-assembler|easy6502|easy 6502|learn6502|steve6502|8bitworkshop|6502-program-1|riscv-hello-asm|riscv-assembly-introductory|github\.com\/riscv\/learn|arm64basicguide|exercism\/arm64-assembly|aarch64-playground/i.test(
       target,
     );
 
@@ -888,13 +1125,17 @@ export function enrichTutorial(
     // Intermediate/advanced assembly projects require registers, syscalls/BIOS, and manual memory
     difficulty = Math.max(difficulty, 2);
     if (
-      /http|compiler|kernel|solos|tetris|sectorlisp|jonesforth|bf-x86/i.test(
+      /http|compiler|kernel|solos|tetris|sectorlisp|jonesforth|bf-x86|sectorforth|forth86|bootmine|x86_chess|raspi3|rpi4|aarch64|bulbiboot|riscv-bareboot|rcore|hypervisor|nes-dev|nesgame|nes-development|6502-nes-emulator|assilos|ghaiklor/i.test(
         title,
       )
     ) {
       difficulty = Math.max(difficulty, 3);
     }
-    if (/http server|asmhttpd|solos|64-bit x86 kernel|ring 0/i.test(title)) {
+    if (
+      /http server|asmhttpd|asm-http-server|solos|64-bit x86 kernel|ring 0|aarch64os|hypervisor|pocketcraft512|rcore|anese/i.test(
+        title,
+      )
+    ) {
       difficulty = 4;
     }
     if (!core.some((c) => /register|syscall|bios|nasm|assembly/i.test(c))) {

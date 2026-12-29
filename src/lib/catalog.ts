@@ -77,13 +77,18 @@ export type Catalog = {
   tutorialCount: number;
 };
 
-export type GroupBy = 'domain' | 'topic' | 'difficulty';
+export type GroupBy = 'domain' | 'topic' | 'difficulty' | 'assembly';
+
+export type AsmArch = 'RISC-V' | 'ARM' | 'x86' | '6502';
+
+export const ASM_ARCHS: AsmArch[] = ['RISC-V', 'ARM', 'x86', '6502'];
 
 export type Filter = {
   query: string;
   languages: ReadonlySet<string>;
   domains: ReadonlySet<DomainGroup>;
   levels: ReadonlySet<DifficultyLevel>;
+  asmArchs: ReadonlySet<AsmArch>;
 };
 
 /** A section as currently shown, with tutorials sorted Easy -> Hard. */
@@ -205,6 +210,15 @@ export function filterCatalog(
     }));
   }
 
+  if (groupBy === 'assembly') {
+    return ASM_ARCHS.map((arch, index) => ({
+      id: `asm-${arch.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      name: arch,
+      number: String(index + 1).padStart(2, '0'),
+      tutorials: allMatched.filter((t) => t.languages.includes(arch)),
+    }));
+  }
+
   // Group by Domain (Embedded, Backend, App & CLI, Systems, Compilers, Graphics & Game, AI & ML)
   return DOMAIN_ORDER.map((domain, index) => ({
     id: `group-${domain.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
@@ -227,6 +241,15 @@ function matches(tutorial: Tutorial, words: string[], filter: Filter) {
   }
 
   if (filter.levels.size > 0 && !filter.levels.has(tutorial.difficulty)) {
+    return false;
+  }
+
+  if (
+    filter.asmArchs.size > 0 &&
+    !tutorial.languages.some((language) =>
+      filter.asmArchs.has(language as AsmArch),
+    )
+  ) {
     return false;
   }
 
