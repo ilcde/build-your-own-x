@@ -15,7 +15,7 @@
     "preview": "npm run build && wrangler dev",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "format": "prettier --write .",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build && wrangler pages deploy .svelte-kit/cloudflare --project-name=build-your-own-x-ilcde",
     "cf-typegen": "wrangler types"
   },
   "devDependencies": {
