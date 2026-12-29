@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import {
   createSession,
+  getDb,
   listCompletedKeys,
   setSessionCookie,
   verifyPassword,
@@ -13,7 +14,7 @@ export const POST: RequestHandler = async ({
   cookies,
   url,
 }) => {
-  const db = platform?.env?.DB;
+  const db = getDb(platform);
   if (!db) {
     return json({ error: 'Database unavailable' }, { status: 503 });
   }

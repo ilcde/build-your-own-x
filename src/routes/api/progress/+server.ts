@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
-import { getAuthenticatedOwner } from '#lib/server/auth.ts';
+import { getAuthenticatedOwner, getDb } from '#lib/server/auth.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, platform, cookies }) => {
-  const db = platform?.env?.DB;
+  const db = getDb(platform);
   const owner = await getAuthenticatedOwner(db, cookies);
   if (!owner || !db) {
     return json({ error: 'Unauthorized' }, { status: 401 });

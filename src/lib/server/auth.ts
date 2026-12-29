@@ -1,5 +1,10 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import type { Cookies } from '@sveltejs/kit';
+import { env as workerEnv } from 'cloudflare:workers';
+
+export function getDb(platform?: App.Platform): D1Database | undefined {
+  return workerEnv?.DB ?? platform?.env?.DB;
+}
 
 export const SESSION_COOKIE = 'byox_session';
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;

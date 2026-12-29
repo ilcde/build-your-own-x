@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import {
   getAuthenticatedOwner,
+  getDb,
   hashPassword,
   verifyPassword,
 } from '#lib/server/auth.ts';
@@ -9,7 +10,7 @@ import type { RequestHandler } from './$types';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const PATCH: RequestHandler = async ({ request, platform, cookies }) => {
-  const db = platform?.env?.DB;
+  const db = getDb(platform);
   const owner = await getAuthenticatedOwner(db, cookies);
   if (!owner || !db) {
     return json({ error: 'Unauthorized' }, { status: 401 });
