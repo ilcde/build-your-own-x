@@ -14,7 +14,11 @@
     ownerEmail: string | null;
     loginDialog?: HTMLDialogElement;
     accountDialog?: HTMLDialogElement;
-    onLoginSuccess: (email: string, completedKeys: string[]) => void;
+    onLoginSuccess: (
+      email: string,
+      completedKeys: string[],
+      pendingCount?: number,
+    ) => void;
     onAccountUpdated: (email: string) => void;
   } = $props();
 
@@ -50,6 +54,7 @@
         authenticated?: boolean;
         email?: string;
         completedKeys?: string[];
+        pendingCount?: number;
         error?: string;
       };
       if (!res.ok || !data.authenticated || !data.email) {
@@ -57,7 +62,11 @@
         return;
       }
       loginPassword = '';
-      onLoginSuccess(data.email, data.completedKeys ?? []);
+      onLoginSuccess(
+        data.email,
+        data.completedKeys ?? [],
+        data.pendingCount ?? 0,
+      );
       loginDialog?.close();
     } catch {
       loginError = 'Network error';

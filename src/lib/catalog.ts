@@ -106,6 +106,74 @@ export function sortEasyToHard(a: Tutorial, b: Tutorial): number {
   );
 }
 
+export function mergeCatalog(base: Catalog, extra: Tutorial[]): Catalog {
+  if (extra.length === 0) return base;
+
+  const existingUrls = new Set(
+    base.topics.flatMap((t) => t.tutorials.map((tut) => tut.url)),
+  );
+  const uniqueExtra = extra.filter((tut) => !existingUrls.has(tut.url));
+  if (uniqueExtra.length === 0) return base;
+
+  const topicMap = new Map<string, Topic>();
+  for (const topic of base.topics) {
+    topicMap.set(topic.id, {
+      id: topic.id,
+      name: topic.name,
+      tutorials: [...topic.tutorials],
+    });
+  }
+
+  for (const tut of uniqueExtra) {
+    const existingTopic = topicMap.get(tut.topicId);
+    if (existingTopic) {
+      existingTopic.tutorials.push(tut);
+    } else {
+      topicMap.set(tut.topicId, {
+        id: tut.topicId,
+        name: tut.topicName,
+        tutorials: [tut],
+      });
+    }
+  }
+
+  const topics = [...topicMap.values()].map((topic) => ({
+    ...topic,
+    tutorials: topic.tutorials.sort(sortEasyToHard),
+  }));
+
+  const allTutorials = topics.flatMap((t) => t.tutorials);
+
+  const langCounts = new Map<string, number>();
+  const domainCounts = new Map<DomainGroup, number>();
+  const levelCounts = new Map<DifficultyLevel, number>();
+
+  for (const tut of allTutorials) {
+    for (const lang of tut.languages) {
+      langCounts.set(lang, (langCounts.get(lang) ?? 0) + 1);
+    }
+    domainCounts.set(tut.domain, (domainCounts.get(tut.domain) ?? 0) + 1);
+    levelCounts.set(tut.difficulty, (levelCounts.get(tut.difficulty) ?? 0) + 1);
+  }
+
+  return {
+    topics,
+    languages: [...langCounts]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+    domains: DOMAIN_ORDER.map((name) => ({
+      name,
+      count: domainCounts.get(name) ?? 0,
+    })).filter((entry) => entry.count > 0),
+    difficulties: ([1, 2, 3, 4] as DifficultyLevel[]).map((level) => ({
+      level,
+      label: DIFFICULTY_LABELS[level],
+      count: levelCounts.get(level) ?? 0,
+    })),
+    tutorialCount: allTutorials.length,
+  };
+}
+
 export function filterCatalog(
   catalog: Catalog,
   filter: Filter,

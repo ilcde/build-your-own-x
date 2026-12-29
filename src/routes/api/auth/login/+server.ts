@@ -8,6 +8,7 @@ import {
   setSessionCookie,
   verifyPassword,
 } from '#lib/server/auth.ts';
+import { countPendingSubmissions } from '#lib/server/submissions.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({
@@ -64,12 +65,16 @@ export const POST: RequestHandler = async ({
   const { token, expiresAt } = await createSession(db, owner.id);
   setSessionCookie(cookies, token, expiresAt, isHttpsRequest(url, request));
 
-  const completedKeys = await listCompletedKeys(db);
+  const [completedKeys, pendingCount] = await Promise.all([
+    listCompletedKeys(db),
+    countPendingSubmissions(db),
+  ]);
   return json(
     {
       authenticated: true,
       email: owner.email,
       completedKeys,
+      pendingCount,
     },
     { headers: NO_STORE_HEADERS },
   );

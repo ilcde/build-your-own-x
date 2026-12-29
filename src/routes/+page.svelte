@@ -3,15 +3,18 @@
   import {
     DOMAIN_ORDER,
     filterCatalog,
+    mergeCatalog,
     type DifficultyLevel,
     type DomainGroup,
     type GroupBy,
+    type Tutorial,
   } from '#lib/catalog.ts';
   import GroupLevelFilter, {
     type StatusFilter,
   } from '#lib/components/GroupLevelFilter.svelte';
   import LanguageFilter from '#lib/components/LanguageFilter.svelte';
   import OwnerModals from '#lib/components/OwnerModals.svelte';
+  import SubmitModerationModals from '#lib/components/SubmitModerationModals.svelte';
   import TopicIndex from '#lib/components/TopicIndex.svelte';
   import TopicSection from '#lib/components/TopicSection.svelte';
   import { TEXT, type Locale } from '#lib/i18n.ts';
@@ -32,13 +35,16 @@
     'Step-by-step guides to rebuilding technology from scratch, grouped by Embedded, Backend, App & CLI, Systems, Compilers, Graphics & AI — ordered Easy to Hard with Math & DSA prerequisites.';
 
   let { data } = $props();
-  const catalog = $derived(data.catalog);
+  let extraProjects = $state<Tutorial[]>([]);
+  const catalog = $derived(mergeCatalog(data.catalog, extraProjects));
+  const topicsList = $derived(catalog.topics.map((t) => t.name));
 
   let locale = $state<Locale>('en');
   let theme = $state<'dark' | 'light'>('dark');
   const t = $derived(TEXT[locale]);
 
   let ownerEmail = $state<string | null>(null);
+  let pendingCount = $state(0);
   const ownerCompleted = new SvelteSet<string>();
   const guestCompleted = new SvelteSet<string>();
   const activeCompleted = $derived(
@@ -96,6 +102,9 @@
   let topicsDialog: HTMLDialogElement;
   let loginDialog = $state<HTMLDialogElement>();
   let accountDialog = $state<HTMLDialogElement>();
+  let submitDialog = $state<HTMLDialogElement>();
+  let reviewDialog = $state<HTMLDialogElement>();
+  let submitModals: SubmitModerationModals;
 
   const DOMAIN_SET = new Set<string>(DOMAIN_ORDER);
 
@@ -149,6 +158,9 @@
       }
     } catch {}
 
+    // Load approved community & owner-submitted projects from D1
+    refreshApprovedProjects();
+
     // Check if owner is authenticated (server-side D1 progress)
     fetch(`/api/auth/me?_=${Date.now()}`, {
       cache: 'no-store',
@@ -161,10 +173,12 @@
             authenticated?: boolean;
             email?: string | null;
             completedKeys?: string[];
+            pendingCount?: number;
           } | null,
         ) => {
           if (res?.authenticated && res.email) {
             ownerEmail = res.email;
+            pendingCount = res.pendingCount ?? 0;
             ownerCompleted.clear();
             for (const key of res.completedKeys ?? []) ownerCompleted.add(key);
           }
@@ -172,6 +186,20 @@
       )
       .catch(() => {});
   });
+
+  function refreshApprovedProjects() {
+    fetch(`/api/projects?_=${Date.now()}`, {
+      cache: 'no-store',
+      credentials: 'same-origin',
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((res: { projects?: Tutorial[] } | null) => {
+        if (Array.isArray(res?.projects)) {
+          extraProjects = res.projects;
+        }
+      })
+      .catch(() => {});
+  }
 
   function toggleTheme() {
     theme = theme === 'dark' ? 'light' : 'dark';
@@ -224,8 +252,13 @@
     } catch {}
   }
 
-  function handleLoginSuccess(email: string, completedKeys: string[]) {
+  function handleLoginSuccess(
+    email: string,
+    completedKeys: string[],
+    nextPendingCount = 0,
+  ) {
     ownerEmail = email;
+    pendingCount = nextPendingCount;
     ownerCompleted.clear();
     for (const key of completedKeys) ownerCompleted.add(key);
   }
@@ -238,7 +271,13 @@
       body: '{}',
     }).catch(() => {});
     ownerEmail = null;
+    pendingCount = 0;
     ownerCompleted.clear();
+  }
+
+  function openModeration() {
+    submitModals?.loadSubmissions();
+    reviewDialog?.showModal();
   }
 
   $effect(() => {
@@ -378,7 +417,24 @@
           <span class="ctrl-text">{t.themeDark}</span>
         {/if}
       </button>
+      <button
+        type="button"
+        class="ctrl-btn submit-cta"
+        onclick={() => submitDialog?.showModal()}
+      >
+        {t.submitBtn}
+      </button>
       {#if ownerEmail}
+        <button
+          type="button"
+          class="ctrl-btn review-cta"
+          onclick={openModeration}
+        >
+          {t.reviewBtn}
+          {#if pendingCount > 0}
+            <span class="pending-pill">{pendingCount}</span>
+          {/if}
+        </button>
         <button
           type="button"
           class="ctrl-btn owner-active"
@@ -639,6 +695,18 @@
   onAccountUpdated={(email) => (ownerEmail = email)}
 />
 
+<SubmitModerationModals
+  bind:this={submitModals}
+  {locale}
+  {ownerEmail}
+  {topicsList}
+  bind:submitDialog
+  bind:reviewDialog
+  onProjectPublished={(tut) => (extraProjects = [tut, ...extraProjects])}
+  onPendingCountChange={(cnt) => (pendingCount = cnt)}
+  onCatalogRefresh={refreshApprovedProjects}
+/>
+
 <style>
   .skip-link {
     position: absolute;
@@ -778,6 +846,25 @@
   .ctrl-btn.owner-active {
     border-color: var(--color-accent);
     color: var(--color-accent);
+  }
+
+  .ctrl-btn.submit-cta {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .ctrl-btn.review-cta {
+    border-color: var(--color-prompt);
+    color: var(--color-prompt);
+  }
+
+  .pending-pill {
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--color-prompt);
+    color: var(--color-text-inverse);
+    font-size: 0.6875rem;
+    font-weight: 700;
   }
 
   .ctrl-btn :global(svg) {
