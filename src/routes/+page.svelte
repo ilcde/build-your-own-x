@@ -117,12 +117,15 @@
   <title>Build Your Own X</title>
   <meta name="description" content={DESCRIPTION} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://build-your-own-x.now.sh" />
+  <meta
+    property="og:url"
+    content="https://build-your-own-x.hubt-rdbms-on-tap.workers.dev"
+  />
   <meta property="og:title" content="Build Your Own X" />
   <meta property="og:description" content={DESCRIPTION} />
   <meta
     property="og:image"
-    content="https://build-your-own-x.now.sh/feynman.png"
+    content="https://build-your-own-x.hubt-rdbms-on-tap.workers.dev/feynman.png"
   />
   <meta
     property="og:image:alt"
