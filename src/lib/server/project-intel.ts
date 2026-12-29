@@ -502,6 +502,48 @@ const PATTERN_RULES: PatternRule[] = [
   // Specific Difficulty & Domain overrides
   {
     match:
+      /asmtutor|nasmtutorial|assemblytutorials|simplebash|basic-shell|basic-c-projects|tic-tac-toe|snake-c|simple-snake-game-c|game of life|rust-grep|json_parser|command line apps in rust|writing a command line tool in rust|write a hash table|write a shell in c|shell workshop|discovery-mb2|discovery book|adventures in rust/i,
+    intel: {
+      difficulty: 1,
+    },
+  },
+  {
+    match: /assembly pacman|boot-snake|ping-pong in x86|x64-roadmap|learnasm/i,
+    intel: {
+      difficulty: 2,
+    },
+  },
+  {
+    match:
+      /chess-engine|not-faizyab\/arbor|giorgix|instant-grep-rs|raft_kv|rill-json|software rasterizer|lwjg|cherno|simple-database-c/i,
+    intel: {
+      difficulty: 3,
+    },
+  },
+  {
+    match: /simple-database-c/i,
+    intel: {
+      domain: 'Backend',
+      difficulty: 2,
+    },
+  },
+  {
+    match:
+      /serenityos|redox-os|kernel-from-scratch|tdelabro\/kernel|ammasm|embedonomicon|rustonomicon/i,
+    intel: {
+      domain: 'Systems',
+      difficulty: 4,
+    },
+  },
+  {
+    match: /smoltcp/i,
+    intel: {
+      domain: 'Backend',
+      difficulty: 4,
+    },
+  },
+  {
+    match:
       /lolcat|cowsay|fortune|20 lines|30 lines|40 lines|in 11 lines|100 lines of go|160 lines|static site generator in 40/i,
     intel: {
       difficulty: 1,
@@ -787,13 +829,22 @@ export function enrichTutorial(
   const hasC = languages.some((l) => /^c$/i.test(l));
   const hasCppOrRust = languages.some((l) => /^(c\+\+|rust)$/i.test(l));
 
-  if (hasAsm) {
-    // Raw assembly projects require registers, syscalls/BIOS, and manual memory
+  const isEasyStarter =
+    /asmtutor|nasmtutorial|assemblytutorials|simplebash|basic-shell|basic-c-projects|tic-tac-toe|snake-c|simple-snake-game-c|game of life|rust-grep|json_parser|command line apps in rust|writing a command line tool in rust|write a hash table|write a shell in c|shell workshop|discovery-mb2|discovery book|adventures in rust|lolcat|cowsay|chip-?8|too many linked lists|ratatui|beginner/i.test(
+      target,
+    );
+
+  if (hasAsm && !isEasyStarter) {
+    // Intermediate/advanced assembly projects require registers, syscalls/BIOS, and manual memory
     difficulty = Math.max(difficulty, 2);
-    if (/http|compiler|kernel|solos|tetris/i.test(title)) {
+    if (
+      /http|compiler|kernel|solos|tetris|sectorlisp|jonesforth|bf-x86/i.test(
+        title,
+      )
+    ) {
       difficulty = Math.max(difficulty, 3);
     }
-    if (/http server|solos|64-bit x86 kernel/i.test(title)) {
+    if (/http server|asmhttpd|solos|64-bit x86 kernel|ring 0/i.test(title)) {
       difficulty = 4;
     }
     if (!core.some((c) => /register|syscall|bios|nasm|assembly/i.test(c))) {
@@ -804,15 +855,17 @@ export function enrichTutorial(
     if (!math.some((m) => /hex|binary|bitwise/i.test(m))) {
       math.unshift('Hexadecimal, Bitwise Ops & Memory Offset Arithmetic');
     }
-  } else if (hasC && difficulty === 1 && !/lolcat|cowsay|shell/i.test(title)) {
-    // C tutorials (even beginner ones like Kilo/DB/VM) require manual memory & pointers
+  } else if (hasC && difficulty === 1 && !isEasyStarter) {
+    // Non-starter C tutorials require manual memory & pointers
     difficulty = 2;
     if (!core.some((c) => /pointer|memory|malloc/i.test(c))) {
       core.push('Manual Memory Management (malloc/free) & Pointers');
     }
   } else if (
     hasCppOrRust &&
-    /linux|os|kernel|llvm|pbr|64k|allocator|llm/i.test(title)
+    /linux|os|kernel|llvm|pbr|64k|allocator|llm|serenity|redox|smoltcp|embedonomicon|rustonomicon/i.test(
+      title,
+    )
   ) {
     difficulty = Math.max(difficulty, 3);
   }

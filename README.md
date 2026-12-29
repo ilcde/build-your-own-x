@@ -47,6 +47,7 @@ It's a great way to learn.
 
 #### Build your own `Distributed Systems`
 * [**Java**: _Building Your Own Kafka-like System From Scratch: A Step-by-Step Guide_](https://github.com/buildthingsuseful/build-your-own-kafka)
+* [**Rust**: _Raft-KV: Distributed Key-Value Store with Raft Consensus in Rust_](https://github.com/fuyofulo/raft_kv)
 
 #### Build your own `3D Renderer`
 
@@ -135,6 +136,9 @@ It's a great way to learn.
 
 #### Build your own `Command-Line Tool`
 
+* [**C**: _SimpleBash: Build cat and grep Utilities from Scratch in C_](https://github.com/SolutionOP/SimpleBash)
+* [**C**: _Basic-Shell Utils: ls, cat, grep & cp in C_](https://github.com/kshru9/Basic-Shell)
+* [**C**: _Basic-C-Projects: Scientific Calculator, Tic-Tac-Toe & CLI Tools_](https://github.com/ksgr5566/Basic-C-Projects)
 * [**Go**: _Visualize your local git contributions with Go_](https://flaviocopes.com/go-git-contributions/)
 * [**Go**: _Build a command line app with Go: lolcat_](https://flaviocopes.com/go-tutorial-lolcat/)
 * [**Go**: _Building a cli command with Go: cowsay_](https://flaviocopes.com/go-tutorial-cowsay/)
@@ -143,6 +147,8 @@ It's a great way to learn.
 * [**Node.js**: _Create a CLI tool in Javascript_](https://citw.dev/tutorial/create-your-own-cli-tool)
 * [**Rust**: _Command line apps in Rust_](https://rust-cli.github.io/book/index.html)
 * [**Rust**: _Writing a Command Line Tool in Rust_](https://mattgathu.dev/2017/08/29/writing-cli-app-rust.html)
+* [**Rust**: _Rust-Grep: Build a Grep CLI & Custom Regex Matcher in Rust_](https://github.com/gabfec/rust-grep)
+* [**Rust**: _Instant-Grep-RS: Trigram-Indexed Code Search CLI in Rust_](https://github.com/HP2706/instant-grep-rs)
 * [**Rust**: _Ratatui: Building Interactive Terminal UI Apps in Rust_](https://github.com/ratatui)
 * [**Zig**: _Build Your Own CLI App in Zig from Scratch_](https://rebuild-x.github.io/docs/#/./zig/terminal/cli)
 
@@ -150,6 +156,7 @@ It's a great way to learn.
 #### Build your own `Database`
 
 * [**C**: _Let's Build a Simple Database_](https://cstack.github.io/db_tutorial/)
+* [**C**: _Simple-Database-C: Lightweight SQLite Clone with B-Tree in C_](https://github.com/proXDhiya/simple-database-c)
 * [**C++**: _Build Your Own Redis from Scratch_](https://build-your-own.org/redis)
 * [**C#**: _Build Your Own Database_](https://www.codeproject.com/Articles/1029838/Build-Your-Own-Database)
 * [**Clojure**: _An Archaeology-Inspired Database_](http://aosabook.org/en/500L/an-archaeology-inspired-database.html)
@@ -227,9 +234,14 @@ It's a great way to learn.
 * [**Assembly**: _Boot-Snake: Snake Game in a 512-byte x86 Boot Sector_](https://github.com/Erik-Donath/boot-snake)
 * [**Assembly**: _Snake Game in 8086 Assembly_](https://github.com/adeelumar-17/Snake-Game)
 * [**Assembly**: _Retro ASCII Snake in x86 Assembly_](https://github.com/guifelippe/SnakeGame)
+* [**Assembly**: _Assembly Pacman: Arcade Game in 16-bit 8086 Assembly_](https://github.com/mkhatib/assembly-pacman)
 * [**Assembly**: _Ping-Pong in x86 Boot-Sector Assembly_](https://github.com/Zikria11/pingpong-in-assembly)
 * [**Assembly**: _Tetris in Pure 32-bit x86 Assembly (FASM)_](https://github.com/just-nobody/tetris-asm)
 * [**Assembly**: _Tetris in Pure MASM (32-bit & 64-bit Windows)_](https://kvc.pl/repositories/tetris)
+* [**C**: _Tic-Tac-Toe in C (Beginner Terminal Game)_](https://gist.github.com/JamesC01/479fca5e0a9074e39656faaccb038763)
+* [**C**: _Snake-C: Terminal Snake Game Using Linked Lists in C_](https://github.com/supreethkurpad/Snake-C)
+* [**C**: _Simple Snake Game in C with Raylib_](https://github.com/doandroidsdreamof/simple-snake-game-c)
+* [**C**: _Zero-Dependency Bitboard Chess Engine in C_](https://github.com/humankernel/chess-engine)
 * [**C**: _Handmade Hero_](https://handmadehero.org/)
 * [**C**: _How to Program an NES game in C_](https://nesdoug.com/)
 * [**C**: _Chess Engine In C_](https://www.youtube.com/playlist?list=PLZ1QII7yudbc-Ky058TEaOstZHVbT-2hg) [video]
@@ -240,6 +252,9 @@ It's a great way to learn.
 * [**C**: _Coding a Rogue/Nethack RPG in C_](https://www.youtube.com/playlist?list=PLkTXsX7igf8erbWGYT4iSAhpnJLJ0Nk5G) [video]
 * [**C**: _On Tetris and Reimplementation_](https://brennan.io/2015/06/12/tetris-reimplementation/)
 * [**C++**: _Breakout_](https://learnopengl.com/In-Practice/2D-Game/Breakout)
+* [**C++**: _Conway's Game of Life in C++ with Raylib_](https://github.com/educ8s/CPP-Game-Of-Life-with-raylib)
+* [**C++**: _Arbor: C++20 Chess Engine with Neural Evaluator_](https://github.com/Not-Faizyab/Arbor)
+* [**C++**: _Giorgix: Bitboard Chess Engine with Alpha-Beta & Zobrist Hashing_](https://github.com/jrgebust/giorgix)
 * [**C++**: _Beginning Game Programming v2.0_](http://lazyfoo.net/tutorials/SDL/)
 * [**C++**: _Tetris tutorial in C++ platform independent focused in game logic for beginners_](http://javilop.com/gamedev/tetris-tutorial-in-c-platform-independent-focused-in-game-logic-for-beginners/)
 * [**C++**: _Remaking Cavestory in C++_](https://www.youtube.com/watch?v=ETvApbD5xRo&list=PLNOBk_id22bw6LXhrGfhVwqQIa-M2MsLa) [video]
@@ -288,6 +303,7 @@ It's a great way to learn.
 
 * [**C**: _Beej's Guide to Network Programming_](http://beej.us/guide/bgnet/)
 * [**C**: _Level-IP: A Userspace TCP/IP Stack in C_](https://github.com/saminiir/level-ip)
+* [**Rust**: _Smoltcp: Standalone Event-Driven TCP/IP Stack in Bare-Metal Rust_](https://github.com/smoltcp-rs/smoltcp)
 * [**C / Python**: _Build your own VPN/Virtual Switch_](https://github.com/peiyuanix/build-your-own-zerotier)
 * [**Ruby**: _How to build a network stack in Ruby_](https://medium.com/geckoboard-under-the-hood/how-to-build-a-network-stack-in-ruby-f73aeb1b661b)
 
@@ -334,8 +350,11 @@ It's a great way to learn.
 * [**C**: _Operating systems development for Dummies_](https://medium.com/@lduck11007/operating-systems-development-for-dummies-3d4d786e8ac)
 * [**C / Assembly**: _Operating System in 1,000 Lines (RISC-V)_](https://operating-system-in-1000-lines.vercel.app/en/)
 * [**C++**: _Write your own Operating System_](https://www.youtube.com/playlist?list=PLHh55M_Kq4OApWScZyPl5HhgsTJS9MZ6M) [video]
+* [**C++**: _SerenityOS: Graphical Unix-like OS Kernel & Desktop in Modern C++_](https://github.com/SerenityOS/serenity)
 * [**C++**: _Writing a Bootloader_](http://3zanders.co.uk/2017/10/13/writing-a-bootloader/)
 * [**Rust**: _Writing an OS in Rust_](https://os.phil-opp.com/)
+* [**Rust**: _KFS: 32-bit x86 Kernel from Scratch in Rust_](https://github.com/tdelabro/kernel-from-scratch)
+* [**Rust**: _Redox OS: Microkernel Operating System in Rust_](https://github.com/redox-os/redox)
 * [**Rust**: _Add RISC-V Rust Operating System Tutorial_](https://osblog.stephenmarz.com/)
 * [**Rust**: _RISC-V from Scratch_](https://twilco.github.io/)
 * [**(any)**: _Linux from scratch_](https://linuxfromscratch.org/lfs)
@@ -529,6 +548,9 @@ It's a great way to learn.
 * [**(any)**: _From NAND to Tetris: Building a Modern Computer From First Principles_](http://nand2tetris.org/)
 * [**(any)**:  build-your-own-x-vibe-coding: BYOX-style tutorials adapted for vibe coding](https://github.com/inFaaa/build-your-own-x-vibe-coding)
 * [**Alloy**: _The Same-Origin Policy_](http://aosabook.org/en/500L/the-same-origin-policy.html)
+* [**Assembly**: _Ray Toal's NASM x86-64 Assembly Tutorial_](https://cs.lmu.edu/~ray/notes/nasmtutorial)
+* [**Assembly**: _Asmtutor: Beginner Linux NASM Assembly Lessons_](https://asmtutor.com)
+* [**Assembly**: _AssemblyTutorials: Linux NASM Syscall Exercises_](https://github.com/DGivney/assemblytutorials)
 * [**Assembly**: _x64 Assembly & Linux Syscalls Roadmap_](https://github.com/yds12/x64-roadmap)
 * [**Assembly**: _NASM Assembly Linux Notes (Ring 0 to Ring 3)_](https://github.com/IDouble/NASM-Assembly-Linux-Notes)
 * [**C**: _AmmAsm: Handwritten x86-64 Assembler & ELF Writer in C_](https://github.com/LinuxCoder13/AmmAsm)
@@ -591,6 +613,8 @@ It's a great way to learn.
 * [**Rust**: _Building a DNS server in Rust_](https://github.com/EmilHernvall/dnsguide/blob/master/README.md)
 * [**Rust**: _Writing Scalable Chat Service from Scratch_](https://nbaksalyar.github.io/2015/07/10/writing-chat-in-rust.html)
 * [**Rust**: _WebGL + Rust: Basic Water Tutorial_](https://www.chinedufn.com/3d-webgl-basic-water-tutorial/)
+* [**Rust**: _JSON Parser from Scratch in Rust (Tokenizer & Recursive Descent)_](https://github.com/bbelderbos/json_parser)
+* [**Rust**: _Rill-JSON: RFC 8259 Zero-Allocation Streaming JSON Parser in Rust_](https://github.com/louisphilipmarcoux/rill-json)
 * [**Rust**: _Learn Rust With Entirely Too Many Linked Lists_](https://rust-unofficial.github.io/too-many-lists/)
 * [**Rust**: _The Rustonomicon: Unsafe & Low-Level Systems Rust_](https://doc.rust-lang.org/nomicon/)
 * [**Rust**: _LoadBalancerRust: TCP Load Balancer & Reverse Proxy_](https://github.com/CryShana/LoadBalancerRust)
