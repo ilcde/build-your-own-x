@@ -1,11 +1,55 @@
 export type Format = 'video' | 'pdf';
 
+export type DifficultyLevel = 1 | 2 | 3 | 4;
+
+export type DifficultyLabel =
+  'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+
+export type DomainGroup =
+  | 'Embedded'
+  | 'Backend'
+  | 'App & CLI'
+  | 'Systems'
+  | 'Compilers'
+  | 'Graphics & Game'
+  | 'AI & ML';
+
+export const DOMAIN_ORDER: DomainGroup[] = [
+  'Embedded',
+  'Backend',
+  'App & CLI',
+  'Systems',
+  'Compilers',
+  'Graphics & Game',
+  'AI & ML',
+];
+
+export const DIFFICULTY_LABELS: Record<DifficultyLevel, DifficultyLabel> = {
+  1: 'Beginner',
+  2: 'Intermediate',
+  3: 'Advanced',
+  4: 'Expert',
+};
+
+export type ProjectPrep = {
+  math: string[];
+  dsa: string[];
+  core: string[];
+  tip: string;
+};
+
 export type Tutorial = {
   title: string;
   url: string;
   host: string;
   languages: string[];
   format?: Format;
+  topicId: string;
+  topicName: string;
+  domain: DomainGroup;
+  difficulty: DifficultyLevel;
+  difficultyLabel: DifficultyLabel;
+  prep: ProjectPrep;
 };
 
 export type Topic = {
@@ -14,25 +58,38 @@ export type Topic = {
   tutorials: Tutorial[];
 };
 
-export type LanguageCount = {
-  name: string;
+export type NamedCount<T extends string = string> = {
+  name: T;
   count: number;
 };
 
+export type LanguageCount = NamedCount<string>;
+
 export type Catalog = {
   topics: Topic[];
-  languages: LanguageCount[];
+  languages: NamedCount[];
+  domains: NamedCount<DomainGroup>[];
+  difficulties: {
+    level: DifficultyLevel;
+    label: DifficultyLabel;
+    count: number;
+  }[];
   tutorialCount: number;
 };
+
+export type GroupBy = 'domain' | 'topic' | 'difficulty';
 
 export type Filter = {
   query: string;
   languages: ReadonlySet<string>;
+  domains: ReadonlySet<DomainGroup>;
+  levels: ReadonlySet<DifficultyLevel>;
 };
 
-/** A topic as currently shown, with only the tutorials that pass the filter. */
+/** A section as currently shown, with tutorials sorted Easy -> Hard. */
 export type Section = {
-  topic: Topic;
+  id: string;
+  name: string;
   number: string;
   tutorials: Tutorial[];
 };
@@ -41,35 +98,82 @@ export function countGuides(count: number) {
   return `${count} ${count === 1 ? 'guide' : 'guides'}`;
 }
 
-export function filterCatalog(catalog: Catalog, filter: Filter): Section[] {
+export function sortEasyToHard(a: Tutorial, b: Tutorial): number {
+  return (
+    a.difficulty - b.difficulty ||
+    a.title.localeCompare(b.title) ||
+    (a.languages[0] ?? '').localeCompare(b.languages[0] ?? '')
+  );
+}
+
+export function filterCatalog(
+  catalog: Catalog,
+  filter: Filter,
+  groupBy: GroupBy = 'domain',
+): Section[] {
   const words = filter.query.toLowerCase().split(/\s+/).filter(Boolean);
-  return catalog.topics.map((topic, index) => ({
-    topic,
+  const allMatched = catalog.topics
+    .flatMap((topic) => topic.tutorials)
+    .filter((tutorial) => matches(tutorial, words, filter))
+    .sort(sortEasyToHard);
+
+  if (groupBy === 'topic') {
+    return catalog.topics.map((topic, index) => ({
+      id: topic.id,
+      name: topic.name,
+      number: String(index + 1).padStart(2, '0'),
+      tutorials: topic.tutorials
+        .filter((tutorial) => matches(tutorial, words, filter))
+        .sort(sortEasyToHard),
+    }));
+  }
+
+  if (groupBy === 'difficulty') {
+    return ([1, 2, 3, 4] as DifficultyLevel[]).map((level, index) => ({
+      id: `level-${level}`,
+      name: `Level ${level} · ${DIFFICULTY_LABELS[level]}`,
+      number: String(index + 1).padStart(2, '0'),
+      tutorials: allMatched.filter((t) => t.difficulty === level),
+    }));
+  }
+
+  // Group by Domain (Embedded, Backend, App & CLI, Systems, Compilers, Graphics & Game, AI & ML)
+  return DOMAIN_ORDER.map((domain, index) => ({
+    id: `group-${domain.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    name: domain,
     number: String(index + 1).padStart(2, '0'),
-    tutorials: topic.tutorials.filter((tutorial) =>
-      matches(tutorial, topic, words, filter.languages),
-    ),
+    tutorials: allMatched.filter((t) => t.domain === domain),
   }));
 }
 
-function matches(
-  tutorial: Tutorial,
-  topic: Topic,
-  words: string[],
-  languages: ReadonlySet<string>,
-) {
+function matches(tutorial: Tutorial, words: string[], filter: Filter) {
   if (
-    languages.size > 0 &&
-    !tutorial.languages.some((language) => languages.has(language))
+    filter.languages.size > 0 &&
+    !tutorial.languages.some((language) => filter.languages.has(language))
   ) {
     return false;
   }
 
+  if (filter.domains.size > 0 && !filter.domains.has(tutorial.domain)) {
+    return false;
+  }
+
+  if (filter.levels.size > 0 && !filter.levels.has(tutorial.difficulty)) {
+    return false;
+  }
+
+  if (words.length === 0) return true;
+
   const haystack = [
     tutorial.title,
     tutorial.host,
-    topic.name,
+    tutorial.topicName,
+    tutorial.domain,
+    tutorial.difficultyLabel,
     ...tutorial.languages,
+    ...tutorial.prep.math,
+    ...tutorial.prep.dsa,
+    ...tutorial.prep.core,
   ]
     .join(' ')
     .toLowerCase();

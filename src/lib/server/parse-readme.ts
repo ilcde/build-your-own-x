@@ -1,12 +1,18 @@
 import GithubSlugger from 'github-slugger';
 import { lexer, type Token, type Tokens } from 'marked';
-import type {
-  Catalog,
-  Format,
-  LanguageCount,
-  Topic,
-  Tutorial,
+import {
+  DIFFICULTY_LABELS,
+  DOMAIN_ORDER,
+  sortEasyToHard,
+  type Catalog,
+  type DifficultyLevel,
+  type DomainGroup,
+  type Format,
+  type NamedCount,
+  type Topic,
+  type Tutorial,
 } from '#lib/catalog.ts';
+import { enrichTutorial } from '#lib/server/project-intel.ts';
 
 const ANY_LANGUAGE = 'Any language';
 const README_URL = 'https://github.com/ilcde/build-your-own-x/blob/master/';
@@ -29,20 +35,34 @@ export function parseReadme(markdown: string): Catalog {
         break;
       }
     } else if (token.type === 'list' && topics.length > 0) {
-      const tutorials = token.items.flatMap(parseTutorial);
-      topics[topics.length - 1].tutorials.push(...tutorials);
+      const currentTopic = topics[topics.length - 1];
+      const tutorials = token.items.flatMap((item: Tokens.ListItem) =>
+        parseTutorial(item, currentTopic.id, currentTopic.name),
+      );
+      currentTopic.tutorials.push(...tutorials);
     }
+  }
+
+  // Sort projects from easy to hard inside every topic (all languages, no exceptions).
+  for (const topic of topics) {
+    topic.tutorials.sort(sortEasyToHard);
   }
 
   const tutorials = topics.flatMap((topic) => topic.tutorials);
   return {
     topics,
     languages: countLanguages(tutorials),
+    domains: countDomains(tutorials),
+    difficulties: countDifficulties(tutorials),
     tutorialCount: tutorials.length,
   };
 }
 
-function parseTutorial(item: Tokens.ListItem): Tutorial[] {
+function parseTutorial(
+  item: Tokens.ListItem,
+  topicId: string,
+  topicName: string,
+): Tutorial[] {
   const inline = item.tokens.flatMap((token) =>
     'tokens' in token && token.tokens ? token.tokens : [],
   );
@@ -62,6 +82,7 @@ function parseTutorial(item: Tokens.ListItem): Tutorial[] {
     .trim();
   const suffix = plainText(inline.slice(linkIndex + 1));
   const format = suffix.match(/\[(video|pdf)\]/)?.[1] as Format | undefined;
+  const meta = enrichTutorial(title, url.href, topicName, languages);
 
   return [
     {
@@ -70,6 +91,9 @@ function parseTutorial(item: Tokens.ListItem): Tutorial[] {
       host: url.hostname.replace(/^www\./, ''),
       languages,
       ...(format && { format }),
+      topicId,
+      topicName,
+      ...meta,
     },
   ];
 }
@@ -78,7 +102,7 @@ function normalizeLanguage(language: string) {
   return /^\(?any\)?$/i.test(language) ? ANY_LANGUAGE : language;
 }
 
-function countLanguages(tutorials: Tutorial[]): LanguageCount[] {
+function countLanguages(tutorials: Tutorial[]): NamedCount[] {
   const counts = new Map<string, number>();
   for (const language of tutorials.flatMap((tutorial) => tutorial.languages)) {
     counts.set(language, (counts.get(language) ?? 0) + 1);
@@ -86,6 +110,29 @@ function countLanguages(tutorials: Tutorial[]): LanguageCount[] {
   return [...counts]
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+function countDomains(tutorials: Tutorial[]): NamedCount<DomainGroup>[] {
+  const counts = new Map<DomainGroup, number>();
+  for (const tutorial of tutorials) {
+    counts.set(tutorial.domain, (counts.get(tutorial.domain) ?? 0) + 1);
+  }
+  return DOMAIN_ORDER.map((name) => ({
+    name,
+    count: counts.get(name) ?? 0,
+  })).filter((entry) => entry.count > 0);
+}
+
+function countDifficulties(tutorials: Tutorial[]) {
+  const counts = new Map<DifficultyLevel, number>();
+  for (const tutorial of tutorials) {
+    counts.set(tutorial.difficulty, (counts.get(tutorial.difficulty) ?? 0) + 1);
+  }
+  return ([1, 2, 3, 4] as DifficultyLevel[]).map((level) => ({
+    level,
+    label: DIFFICULTY_LABELS[level],
+    count: counts.get(level) ?? 0,
+  }));
 }
 
 function plainText(tokens: Token[]): string {

@@ -1,30 +1,60 @@
 <script lang="ts">
-  import { countGuides, type Section } from '#lib/catalog.ts';
+  import {
+    type DifficultyLevel,
+    type DomainGroup,
+    type GroupBy,
+    type Section,
+  } from '#lib/catalog.ts';
+  import {
+    DOMAIN_LABELS,
+    formatCount,
+    LEVEL_LABELS,
+    type Locale,
+  } from '#lib/i18n.ts';
 
   let {
     sections,
     activeId,
     onnavigate,
+    locale,
+    groupBy,
   }: {
     sections: Section[];
     activeId?: string;
     onnavigate?: () => void;
+    locale: Locale;
+    groupBy: GroupBy;
   } = $props();
+
+  function displaySectionName(section: Section): string {
+    if (groupBy === 'domain') {
+      return DOMAIN_LABELS[locale][section.name as DomainGroup] ?? section.name;
+    }
+    if (groupBy === 'difficulty') {
+      const m = section.id.match(/^level-(\d)$/);
+      if (m) {
+        const lvl = Number(m[1]) as DifficultyLevel;
+        return `L${lvl} · ${LEVEL_LABELS[locale][lvl]}`;
+      }
+    }
+    return section.name;
+  }
 </script>
 
 <ol class="index" role="list">
-  {#each sections.filter((section) => section.tutorials.length > 0) as { topic, number, tutorials } (topic.id)}
+  {#each sections.filter((section) => section.tutorials.length > 0) as section (section.id)}
+    {@const label = displaySectionName(section)}
     <li>
       <a
-        href="#{topic.id}"
+        href="#{section.id}"
         class="entry"
-        aria-label="{topic.name}, {countGuides(tutorials.length)}"
-        aria-current={topic.id === activeId ? 'location' : undefined}
+        aria-label="{label}, {formatCount(section.tutorials.length, locale)}"
+        aria-current={section.id === activeId ? 'location' : undefined}
         onclick={onnavigate}
       >
-        <span class="number">{number}</span>
-        <span class="name">{topic.name}</span>
-        <span class="count">{tutorials.length}</span>
+        <span class="number">{section.number}</span>
+        <span class="name">{label}</span>
+        <span class="count">{section.tutorials.length}</span>
       </a>
     </li>
   {/each}

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { countGuides, type LanguageCount } from '#lib/catalog.ts';
+  import { type LanguageCount } from '#lib/catalog.ts';
+  import { formatCount, TEXT, type Locale } from '#lib/i18n.ts';
   import type { SvelteSet } from 'svelte/reactivity';
 
   const COLLAPSED_COUNT = 10;
@@ -7,12 +8,15 @@
   let {
     languages,
     selected,
+    locale,
   }: {
     languages: LanguageCount[];
     selected: SvelteSet<string>;
+    locale: Locale;
   } = $props();
 
   let expanded = $state(false);
+  const t = $derived(TEXT[locale]);
 
   const shown = $derived(
     expanded
@@ -30,14 +34,14 @@
 </script>
 
 <div class="filter" role="group" aria-labelledby="language-filter-label">
-  <span id="language-filter-label" class="label">--lang</span>
+  <span id="language-filter-label" class="label">{t.langLabel}</span>
   <div class="chips">
     {#each shown as { name, count } (name)}
       <button
         type="button"
         class="chip"
         aria-pressed={selected.has(name)}
-        aria-label="{name}, {countGuides(count)}"
+        aria-label="{name}, {formatCount(count, locale)}"
         onclick={() => toggle(name)}
       >
         {name}<span class="count">{count}</span>
@@ -50,7 +54,7 @@
         aria-expanded={expanded}
         onclick={() => (expanded = !expanded)}
       >
-        {expanded ? 'Show fewer' : `${hiddenCount} more`}
+        {expanded ? t.showFewer : `${hiddenCount} ${t.moreSuffix}`}
       </button>
     {/if}
   </div>
@@ -59,7 +63,7 @@
 <style>
   .filter {
     display: grid;
-    grid-template-columns: 5.5rem 1fr;
+    grid-template-columns: 6rem 1fr;
     align-items: baseline;
     gap: 0.75rem;
   }

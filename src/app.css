@@ -1,6 +1,16 @@
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
+}
 
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root {
   --gray-25: oklch(0.985 0.006 160);
   --gray-50: oklch(0.955 0.008 160);
   --gray-150: oklch(0.87 0.01 160);
@@ -26,6 +36,10 @@
   --color-border-strong: light-dark(var(--gray-400), var(--gray-500));
   --color-accent: light-dark(var(--green-800), var(--green-300));
   --color-prompt: light-dark(var(--amber-800), var(--amber-300));
+  --color-lvl-1: light-dark(oklch(0.42 0.13 150), oklch(0.82 0.16 150));
+  --color-lvl-2: light-dark(oklch(0.46 0.13 80), oklch(0.84 0.14 85));
+  --color-lvl-3: light-dark(oklch(0.48 0.16 42), oklch(0.79 0.16 48));
+  --color-lvl-4: light-dark(oklch(0.46 0.18 15), oklch(0.75 0.18 20));
   --color-overlay: color-mix(in oklch, var(--gray-900) 55%, transparent);
 
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;

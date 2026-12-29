@@ -1,50 +1,236 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { filterCatalog } from '#lib/catalog.ts';
+  import {
+    DOMAIN_ORDER,
+    filterCatalog,
+    type DifficultyLevel,
+    type DomainGroup,
+    type GroupBy,
+  } from '#lib/catalog.ts';
+  import GroupLevelFilter, {
+    type StatusFilter,
+  } from '#lib/components/GroupLevelFilter.svelte';
   import LanguageFilter from '#lib/components/LanguageFilter.svelte';
+  import OwnerModals from '#lib/components/OwnerModals.svelte';
   import TopicIndex from '#lib/components/TopicIndex.svelte';
   import TopicSection from '#lib/components/TopicSection.svelte';
+  import { TEXT, type Locale } from '#lib/i18n.ts';
   import { onMount } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
   import GithubLogo from '~icons/ph/github-logo';
   import ListIcon from '~icons/ph/list';
+  import LockKey from '~icons/ph/lock-key';
   import MagnifyingGlass from '~icons/ph/magnifying-glass';
+  import MoonIcon from '~icons/ph/moon';
+  import SignOut from '~icons/ph/sign-out';
+  import SunIcon from '~icons/ph/sun';
+  import UserCircle from '~icons/ph/user-circle';
   import XIcon from '~icons/ph/x';
   import XLogo from '~icons/ph/x-logo';
 
   const DESCRIPTION =
-    'Step-by-step guides to rebuilding the technology you use every day, from databases and shells to operating systems.';
+    'Step-by-step guides to rebuilding technology from scratch, grouped by Embedded, Backend, App & CLI, Systems, Compilers, Graphics & AI — ordered Easy to Hard with Math & DSA prerequisites.';
 
   let { data } = $props();
   const catalog = $derived(data.catalog);
 
-  let query = $state('');
-  const selected = new SvelteSet<string>();
-  const sections = $derived(
-    filterCatalog(catalog, { query, languages: selected }),
+  let locale = $state<Locale>('en');
+  let theme = $state<'dark' | 'light'>('dark');
+  const t = $derived(TEXT[locale]);
+
+  let ownerEmail = $state<string | null>(null);
+  const ownerCompleted = new SvelteSet<string>();
+  const guestCompleted = new SvelteSet<string>();
+  const activeCompleted = $derived(
+    ownerEmail ? ownerCompleted : guestCompleted,
   );
+
+  let query = $state('');
+  let groupBy = $state<GroupBy>('domain');
+  let statusFilter = $state<StatusFilter>('all');
+  const selected = new SvelteSet<string>();
+  const selectedDomains = new SvelteSet<DomainGroup>();
+  const selectedLevels = new SvelteSet<DifficultyLevel>();
+
+  const rawSections = $derived(
+    filterCatalog(
+      catalog,
+      {
+        query,
+        languages: selected,
+        domains: selectedDomains,
+        levels: selectedLevels,
+      },
+      groupBy,
+    ),
+  );
+
+  const sections = $derived(
+    statusFilter === 'all'
+      ? rawSections
+      : rawSections.map((section) => ({
+          ...section,
+          tutorials: section.tutorials.filter((tut) =>
+            statusFilter === 'done'
+              ? activeCompleted.has(tut.url)
+              : !activeCompleted.has(tut.url),
+          ),
+        })),
+  );
+
   const visibleCount = $derived(
     sections.reduce((sum, section) => sum + section.tutorials.length, 0),
   );
-  const isFiltered = $derived(query.trim() !== '' || selected.size > 0);
+  const isFiltered = $derived(
+    query.trim() !== '' ||
+      selected.size > 0 ||
+      selectedDomains.size > 0 ||
+      selectedLevels.size > 0 ||
+      statusFilter !== 'all',
+  );
 
   let activeId = $state<string>();
   let restoredFromUrl = $state(false);
   let guides: HTMLElement;
   let searchInput: HTMLInputElement;
   let topicsDialog: HTMLDialogElement;
+  let loginDialog = $state<HTMLDialogElement>();
+  let accountDialog = $state<HTMLDialogElement>();
+
+  const DOMAIN_SET = new Set<string>(DOMAIN_ORDER);
 
   // Prerendered HTML has no query string, so filters from a shared link or a
   // history entry are applied after hydration to avoid a hydration mismatch.
   function restoreFiltersFromUrl() {
     const params = new URL(location.href).searchParams;
     query = params.get('q') ?? '';
+    const viewParam = params.get('view');
+    groupBy =
+      viewParam === 'topic' || viewParam === 'difficulty'
+        ? viewParam
+        : 'domain';
+
     selected.clear();
     for (const language of params.getAll('lang')) selected.add(language);
+
+    selectedDomains.clear();
+    for (const group of params.getAll('group')) {
+      if (DOMAIN_SET.has(group)) selectedDomains.add(group as DomainGroup);
+    }
+
+    selectedLevels.clear();
+    for (const lvl of params.getAll('level')) {
+      const n = Number(lvl);
+      if (n >= 1 && n <= 4) selectedLevels.add(n as DifficultyLevel);
+    }
+
     restoredFromUrl = true;
   }
 
-  onMount(restoreFiltersFromUrl);
+  onMount(() => {
+    restoreFiltersFromUrl();
+
+    // Restore theme & locale from browser storage
+    try {
+      const savedTheme = document.documentElement.dataset.theme;
+      theme = savedTheme === 'light' ? 'light' : 'dark';
+      const savedLocale = localStorage.getItem('byox_locale');
+      if (savedLocale === 'vi' || savedLocale === 'en') {
+        locale = savedLocale;
+      }
+      const savedGuest = localStorage.getItem('byox_guest_completed');
+      if (savedGuest) {
+        const parsed = JSON.parse(savedGuest);
+        if (Array.isArray(parsed)) {
+          for (const item of parsed) {
+            if (typeof item === 'string') guestCompleted.add(item);
+          }
+        }
+      }
+    } catch {}
+
+    // Check if owner is authenticated (server-side D1 progress)
+    fetch('/api/auth/me')
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          res: {
+            authenticated?: boolean;
+            email?: string | null;
+            completedKeys?: string[];
+          } | null,
+        ) => {
+          if (res?.authenticated && res.email) {
+            ownerEmail = res.email;
+            ownerCompleted.clear();
+            for (const key of res.completedKeys ?? []) ownerCompleted.add(key);
+          }
+        },
+      )
+      .catch(() => {});
+  });
+
+  function toggleTheme() {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('byox_theme', theme);
+    } catch {}
+  }
+
+  function toggleLocale() {
+    locale = locale === 'en' ? 'vi' : 'en';
+    document.documentElement.lang = locale;
+    try {
+      localStorage.setItem('byox_locale', locale);
+    } catch {}
+  }
+
+  async function toggleProjectDone(projectKey: string) {
+    if (ownerEmail) {
+      const nextCompleted = !ownerCompleted.has(projectKey);
+      if (nextCompleted) ownerCompleted.add(projectKey);
+      else ownerCompleted.delete(projectKey);
+
+      try {
+        const res = await fetch('/api/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectKey, completed: nextCompleted }),
+        });
+        if (!res.ok) {
+          if (nextCompleted) ownerCompleted.delete(projectKey);
+          else ownerCompleted.add(projectKey);
+        }
+      } catch {
+        if (nextCompleted) ownerCompleted.delete(projectKey);
+        else ownerCompleted.add(projectKey);
+      }
+      return;
+    }
+
+    // Guest: browser-only localStorage persistence
+    if (guestCompleted.has(projectKey)) guestCompleted.delete(projectKey);
+    else guestCompleted.add(projectKey);
+    try {
+      localStorage.setItem(
+        'byox_guest_completed',
+        JSON.stringify([...guestCompleted]),
+      );
+    } catch {}
+  }
+
+  function handleLoginSuccess(email: string, completedKeys: string[]) {
+    ownerEmail = email;
+    ownerCompleted.clear();
+    for (const key of completedKeys) ownerCompleted.add(key);
+  }
+
+  async function handleLogout() {
+    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    ownerEmail = null;
+    ownerCompleted.clear();
+  }
 
   $effect(() => {
     if (!restoredFromUrl) return;
@@ -55,8 +241,17 @@
     const url = new URL(current);
     url.searchParams.delete('q');
     url.searchParams.delete('lang');
+    url.searchParams.delete('group');
+    url.searchParams.delete('level');
+    url.searchParams.delete('view');
+
     if (query.trim()) url.searchParams.set('q', query.trim());
+    if (groupBy !== 'domain') url.searchParams.set('view', groupBy);
     for (const language of selected) url.searchParams.append('lang', language);
+    for (const group of selectedDomains)
+      url.searchParams.append('group', group);
+    for (const level of selectedLevels)
+      url.searchParams.append('level', String(level));
 
     if (url.href !== current.href) {
       goto(url, { shallow: true, replace: true });
@@ -80,7 +275,10 @@
 
   function clearFilters() {
     query = '';
+    statusFilter = 'all';
     selected.clear();
+    selectedDomains.clear();
+    selectedLevels.clear();
     searchInput.focus();
   }
 
@@ -135,7 +333,7 @@
   <meta name="twitter:creator" content="@kalanyei" />
 </svelte:head>
 
-<a class="skip-link" href="#guides">Skip to guides</a>
+<a class="skip-link" href="#guides">{t.skipToGuides}</a>
 
 <div class="page">
   <header class="masthead">
@@ -148,15 +346,68 @@
       <span class="prompt" aria-hidden="true">~/</span>Build your own
       <em>X</em><span class="cursor" aria-hidden="true">_</span>
     </a>
-    <nav aria-label="Elsewhere" class="elsewhere">
-      <span class="session-tag" aria-hidden="true">tty0</span>
+    <nav aria-label="Controls and links" class="elsewhere">
+      <button
+        type="button"
+        class="ctrl-btn"
+        title={t.langToggleTitle}
+        onclick={toggleLocale}
+      >
+        {locale === 'en' ? 'EN' : 'VI'}
+      </button>
+      <button
+        type="button"
+        class="ctrl-btn"
+        aria-label={theme === 'dark' ? t.themeLight : t.themeDark}
+        onclick={toggleTheme}
+      >
+        {#if theme === 'dark'}
+          <SunIcon aria-hidden="true" />
+          <span class="ctrl-text">{t.themeLight}</span>
+        {:else}
+          <MoonIcon aria-hidden="true" />
+          <span class="ctrl-text">{t.themeDark}</span>
+        {/if}
+      </button>
+      {#if ownerEmail}
+        <button
+          type="button"
+          class="ctrl-btn owner-active"
+          onclick={() => accountDialog?.showModal()}
+        >
+          <UserCircle aria-hidden="true" />
+          <span class="ctrl-text">{t.accountBtn}</span>
+        </button>
+        <button
+          type="button"
+          class="ctrl-btn"
+          aria-label={t.logoutBtn}
+          onclick={handleLogout}
+        >
+          <SignOut aria-hidden="true" />
+        </button>
+      {:else}
+        <button
+          type="button"
+          class="ctrl-btn"
+          onclick={() => loginDialog?.showModal()}
+        >
+          <LockKey aria-hidden="true" />
+          <span class="ctrl-text">{t.loginBtn}</span>
+        </button>
+      {/if}
       <a
         href="https://github.com/ilcde/build-your-own-x"
         aria-label="Source on GitHub"
+        class="icon-link"
       >
         <GithubLogo aria-hidden="true" />
       </a>
-      <a href="https://x.com/kalanyei" aria-label="Kalan on X">
+      <a
+        href="https://x.com/kalanyei"
+        aria-label="Kalan on X"
+        class="icon-link"
+      >
         <XLogo aria-hidden="true" />
       </a>
     </nav>
@@ -179,15 +430,21 @@
     </figure>
     <p class="lede">
       <span class="prompt-arrow" aria-hidden="true">$</span>
-      {catalog.tutorialCount} guides to rebuilding the technology you use every day,
-      from databases and shells to operating systems. Pick a topic and a language,
-      then build it from scratch.
+      {catalog.tutorialCount}
+      {t.ledeBefore}
+      <strong>{t.ledeOrder}</strong>{t.ledeAfter}
     </p>
   </div>
 
   <nav class="sidebar" aria-labelledby="sidebar-title">
-    <h2 id="sidebar-title" class="sidebar-title">// topics</h2>
-    <TopicIndex {sections} {activeId} />
+    <h2 id="sidebar-title" class="sidebar-title">
+      {groupBy === 'domain'
+        ? t.sidebarGroups
+        : groupBy === 'difficulty'
+          ? t.sidebarLevels
+          : t.sidebarTopics}
+    </h2>
+    <TopicIndex {sections} {activeId} {locale} {groupBy} />
   </nav>
 
   <main id="guides" bind:this={guides}>
@@ -199,15 +456,15 @@
         onclick={() => topicsDialog.showModal()}
       >
         <ListIcon aria-hidden="true" />
-        Topics
+        {t.indexBtn}
       </button>
       <label class="search">
         <span class="search-prompt" aria-hidden="true">$</span>
         <MagnifyingGlass class="search-icon" aria-hidden="true" />
-        <span class="visually-hidden">Search guides</span>
+        <span class="visually-hidden">{t.searchLabel}</span>
         <input
           type="search"
-          placeholder="grep guides (e.g. rust, kernel, compiler)..."
+          placeholder={t.searchPlaceholder}
           autocomplete="off"
           spellcheck="false"
           bind:value={query}
@@ -221,39 +478,109 @@
         {#if isFiltered}
           [<strong>{visibleCount}</strong>/{catalog.tutorialCount}]
         {:else}
-          [{catalog.tutorialCount} guides]
+          [{catalog.tutorialCount} {t.guidesWord}]
         {/if}
       </p>
     </div>
 
-    <LanguageFilter languages={catalog.languages} {selected} />
+    <div class="progress-banner">
+      <div class="progress-info">
+        <span class="progress-mode" class:is-owner={Boolean(ownerEmail)}>
+          {ownerEmail ? t.progressServer : t.progressBrowser}
+        </span>
+        <span class="progress-nums">
+          <strong>{activeCompleted.size}</strong> / {catalog.tutorialCount}
+          {t.progressCount}
+        </span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div
+          class="progress-fill"
+          style="width: {Math.min(
+            100,
+            (activeCompleted.size / Math.max(1, catalog.tutorialCount)) * 100,
+          )}%"
+        ></div>
+      </div>
+    </div>
+
+    <div class="view-switch" role="group" aria-labelledby="view-by-label">
+      <span id="view-by-label" class="view-label">{t.viewLabel}</span>
+      <div class="view-tabs">
+        <button
+          type="button"
+          class="view-tab"
+          aria-pressed={groupBy === 'domain'}
+          onclick={() => (groupBy = 'domain')}
+        >
+          {t.viewDomain}
+        </button>
+        <button
+          type="button"
+          class="view-tab"
+          aria-pressed={groupBy === 'topic'}
+          onclick={() => (groupBy = 'topic')}
+        >
+          {t.viewTopic}
+        </button>
+        <button
+          type="button"
+          class="view-tab"
+          aria-pressed={groupBy === 'difficulty'}
+          onclick={() => (groupBy = 'difficulty')}
+        >
+          {t.viewDifficulty}
+        </button>
+      </div>
+    </div>
+
+    <GroupLevelFilter
+      domains={catalog.domains}
+      difficulties={catalog.difficulties}
+      {selectedDomains}
+      {selectedLevels}
+      {statusFilter}
+      onStatusChange={(s) => (statusFilter = s)}
+      doneCount={activeCompleted.size}
+      totalCount={catalog.tutorialCount}
+      {locale}
+    />
+
+    <LanguageFilter languages={catalog.languages} {selected} {locale} />
 
     {#if visibleCount === 0}
       <div class="empty">
-        <p class="empty-code" aria-hidden="true">exit 1 · 0 matches</p>
+        <p class="empty-code" aria-hidden="true">{t.emptyCode}</p>
         <p class="empty-title">
-          No guides match
+          {t.emptyTitle}
           {#if query.trim()}“{query.trim()}”{/if}
-          {#if selected.size > 0}in {[...selected].join(', ')}{/if}
+          {#if selected.size > 0}· {[...selected].join(', ')}{/if}
+          {#if selectedDomains.size > 0}· {[...selectedDomains].join(', ')}{/if}
         </p>
-        <p>Try fewer words, or another language.</p>
+        <p>{t.emptySub}</p>
         <button type="button" class="clear" onclick={clearFilters}>
-          $ reset --filters
+          {t.resetFilters}
         </button>
       </div>
     {/if}
 
     <div class="topics">
-      {#each sections as section (section.topic.id)}
-        <TopicSection {section} />
+      {#each sections as section (section.id)}
+        <TopicSection
+          {section}
+          {locale}
+          {groupBy}
+          completedSet={activeCompleted}
+          onToggleDone={toggleProjectDone}
+        />
       {/each}
     </div>
   </main>
 
   <footer class="colophon">
     <p>
-      Know a tutorial that belongs here?
-      <a href="https://github.com/ilcde/build-your-own-x">Add it on GitHub</a>.
+      {t.footerContribute}
+      <a href="https://github.com/ilcde/build-your-own-x">{t.footerAddLink}</a>.
     </p>
     <p>
       The list is dedicated to the public domain under
@@ -275,18 +602,33 @@
   closedby="any"
 >
   <div class="sheet-header">
-    <h2 id="sheet-title" class="sidebar-title">Topics</h2>
+    <h2 id="sheet-title" class="sidebar-title">{t.indexBtn}</h2>
     <button
       type="button"
       class="close"
-      aria-label="Close topics"
+      aria-label={t.closeLabel}
       onclick={() => topicsDialog.close()}
     >
       <XIcon aria-hidden="true" />
     </button>
   </div>
-  <TopicIndex {sections} {activeId} onnavigate={() => topicsDialog.close()} />
+  <TopicIndex
+    {sections}
+    {activeId}
+    {locale}
+    {groupBy}
+    onnavigate={() => topicsDialog.close()}
+  />
 </dialog>
+
+<OwnerModals
+  {locale}
+  {ownerEmail}
+  bind:loginDialog
+  bind:accountDialog
+  onLoginSuccess={handleLoginSuccess}
+  onAccountUpdated={(email) => (ownerEmail = email)}
+/>
 
 <style>
   .skip-link {
@@ -396,25 +738,49 @@
 
   .elsewhere {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.35rem;
   }
 
-  .session-tag {
-    margin-right: 0.5rem;
-    padding: 0.15rem 0.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: 0.25rem;
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 2rem;
+    padding-inline: 0.625rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 0.375rem;
+    background: transparent;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--color-text-secondary);
+    font-weight: 600;
+    color: var(--color-text);
+    transition:
+      background-color 150ms,
+      border-color 150ms;
   }
 
-  .elsewhere a {
+  .ctrl-btn:hover {
+    background: var(--color-bg-sunken);
+    border-color: var(--color-accent);
+  }
+
+  .ctrl-btn.owner-active {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .ctrl-btn :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .elsewhere .icon-link {
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.125rem;
+    height: 2.125rem;
     border-radius: 999px;
     color: var(--color-text-secondary);
     transition:
@@ -422,14 +788,14 @@
       background-color 150ms;
   }
 
-  .elsewhere a:hover {
+  .elsewhere .icon-link:hover {
     color: var(--color-text);
     background: var(--color-bg-sunken);
   }
 
-  .elsewhere :global(svg) {
-    width: 1.25rem;
-    height: 1.25rem;
+  .elsewhere .icon-link :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
   }
 
   .hero {
@@ -618,6 +984,104 @@
     color: var(--color-accent);
   }
 
+  .progress-banner {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    background: var(--color-bg-sunken);
+  }
+
+  .progress-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .progress-mode {
+    color: var(--color-text-secondary);
+  }
+
+  .progress-mode.is-owner {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .progress-nums strong {
+    color: var(--color-accent);
+  }
+
+  .progress-track {
+    height: 0.35rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--color-accent);
+    transition: width 250ms var(--ease-out);
+  }
+
+  .view-switch {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .view-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+  }
+
+  .view-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .view-tab {
+    min-height: 2rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 0.375rem;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+
+  .view-tab:hover {
+    background: var(--color-bg-sunken);
+  }
+
+  .view-tab[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-bg-sunken);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 40rem) {
+    .view-switch {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+
   .topics-button,
   .close,
   .clear {
@@ -801,7 +1265,7 @@
   }
 
   @media (max-width: 40rem) {
-    .session-tag {
+    .ctrl-text {
       display: none;
     }
 

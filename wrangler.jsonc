@@ -19,5 +19,12 @@
   "assets": {
     "binding": "ASSETS",
     "directory": ".svelte-kit/cloudflare"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "build-your-own-x-db",
+      "database_id": "b6d30d41-5c94-47d0-b9f3-c69176208b16"
+    }
+  ]
 }
